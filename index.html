@@ -1,0 +1,3320 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <!-- Asosiy meta ma'lumotlar va moslashuvchan viewport sozlamalari -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUXE VISION — Premium Ko‘zoynaklar Internet-Do‘koni</title>
+
+  <!-- Google Fonts: Inter va Playfair Display (hashamatli sarlavhalar uchun) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            gold: {
+              300: '#E5CA8D',
+              400: '#D4B26A',
+              500: '#C8A45D',
+              600: '#B68D3E',
+              700: '#8F6C2B',
+            },
+            obsidian: {
+              850: '#16181F',
+              900: '#111216',
+              950: '#0A0A0C',
+            }
+          },
+          boxShadow: {
+            'gold-glow': '0 10px 30px -10px rgba(200, 164, 93, 0.35)',
+            'card-lift': '0 18px 40px -15px rgba(10, 10, 12, 0.14)',
+            'card-lift-dark': '0 20px 45px -15px rgba(0, 0, 0, 0.65)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       LUXE VISION — MAXSUS CSS USLUBLARI VA KUN/TUN REJIMI O'ZGARUVCHILARI
+       ========================================================================= */
+    :root {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #FAFAFB;
+      --bg-elevated: #FFFFFF;
+      --text-primary: #0A0A0C;
+      --text-secondary: #4B5563;
+      --text-muted: #6E737D;
+      --border-subtle: #E5E7EB;
+      --gold-accent: #C8A45D;
+      --gold-hover: #B68D3E;
+      --glass-bg: rgba(255, 255, 255, 0.88);
+    }
+
+    html.dark {
+      --bg-primary: #0A0A0C;
+      --bg-secondary: #111216;
+      --bg-elevated: #16181F;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-subtle: #262934;
+      --gold-accent: #C8A45D;
+      --gold-hover: #D4B26A;
+      --glass-bg: rgba(10, 10, 12, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Navbar shaffof oynali ko'rinishi */
+    .glass-nav {
+      background-color: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Oltin gradientli tugma va matn effektlari */
+    .btn-gold {
+      background: linear-gradient(135deg, #D4B26A 0%, #C8A45D 50%, #B68D3E 100%);
+      color: #0A0A0C;
+      font-weight: 600;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -8px rgba(200, 164, 93, 0.55);
+      filter: brightness(1.04);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    /* Mahsulot kartalari uchun silliq hover va rasm zoom animatsiyasi */
+    .product-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  background-color 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(200, 164, 93, 0.55);
+      box-shadow: var(--shadow-card, 0 18px 40px -15px rgba(10, 10, 12, 0.14));
+    }
+
+    html.dark .product-card:hover {
+      box-shadow: 0 22px 45px -15px rgba(0, 0, 0, 0.75);
+    }
+
+    .product-card .product-img {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.06);
+    }
+
+    /* Hero suzuvchi ko'zoynak animatsiyasi */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+
+    .hero-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    /* Toast xabarnoma animatsiyasi */
+    @keyframes slideUpToast {
+      0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .toast-enter {
+      animation: slideUpToast 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Scrollbarni nafis qilish */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(200, 164, 93, 0.75);
+    }
+
+    /* Nav link pastki oltin chiziq effekti */
+    .nav-item-link {
+      position: relative;
+    }
+    .nav-item-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background-color: #C8A45D;
+      transition: width 0.25s ease;
+    }
+    .nav-item-link:hover::after,
+    .nav-item-link.active-nav::after {
+      width: 100%;
+    }
+
+    /* Matnni 2 qator bilan cheklash */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-gold-500/25 selection:text-gold-600 dark:selection:text-gold-300">
+
+  <!-- =====================================================================
+       1. STICKY / FIXED NAVBAR (100% ISHLAYDIGAN)
+       ===================================================================== -->
+  <header id="mainNavbar" class="glass-nav fixed top-0 left-0 right-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20 gap-2">
+
+        <!-- Brand Logo -->
+        <a href="#bosh-sahifa" id="brandLogo"
+           class="flex items-center gap-2.5 shrink-0 group focus:outline-none"
+           aria-label="LUXE VISION Bosh sahifa">
+          <span class="w-9 h-9 rounded-xl bg-obsidian-950 dark:bg-white text-gold-500 dark:text-obsidian-950 flex items-center justify-center border border-gold-500/40 shadow-sm group-hover:scale-105 transition-transform">
+            <!-- Nafis ko'zoynak ikonasi -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6.5" cy="14" r="3.5" />
+              <circle cx="17.5" cy="14" r="3.5" />
+              <path d="M10 14h4" />
+              <path d="M3 13l1.2-5.5A1.5 1.5 0 0 1 5.66 6.3" />
+              <path d="M21 13l-1.2-5.5a1.5 1.5 0 0 0-1.46-1.2" />
+            </svg>
+          </span>
+          <div class="flex flex-col leading-none">
+            <span class="font-serif text-lg sm:text-xl font-bold tracking-[0.14em] text-obsidian-950 dark:text-white">
+              LUXE <span class="text-gold-600 dark:text-gold-400">VISION</span>
+            </span>
+            <span class="text-[9px] uppercase tracking-[0.28em] text-gray-500 dark:text-gray-400 hidden sm:block mt-0.5">
+              ATELIER EYEWEAR
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-5 text-[13px] font-medium" aria-label="Asosiy menyu">
+          <a href="#bosh-sahifa" data-nav-target="home" class="nav-item-link text-gray-700 dark:text-gray-200 hover:text-gold-600 dark:hover:text-gold-400 transition-colors whitespace-nowrap">
+            Bosh sahifa
+          </a>
+          <a href="#katalog-bolimi" data-nav-filter="Barchasi" class="nav-item-link text-gray-700 dark:text-gray-200 hover:text-gold-600 dark:hover:text-gold-400 transition-colors whitespace-nowrap">
+            Barcha ko‘zoynaklar
+          </a>
+          <a href="#katalog-bolimi" data-nav-filter="Ko‘rish uchun ko‘zoynaklar" class="nav-item-link text-gray-700 dark:text-gray-200 hover:text-gold-600 dark:hover:text-gold-400 transition-colors whitespace-nowrap">
+            Ko‘rish uchun ko‘zoynaklar
+          </a>
+          <a href="#katalog-bolimi" data-nav-filter="Quyoshdan himoyalovchi ko‘zoynaklar" class="nav-item-link text-gray-700 dark:text-gray-200 hover:text-gold-600 dark:hover:text-gold-400 transition-colors whitespace-nowrap">
+            Quyoshdan himoyalovchi ko‘zoynaklar
+          </a>
+          <a href="#katalog-bolimi" data-nav-filter="Erkaklar ko‘zoynaklari" class="nav-item-link text-gray-700 dark:text-gray-200 hover:text-gold-600 dark:hover:text-gold-400 transition-colors whitespace-nowrap">
+            Erkaklar
+          </a>
+          <a href="#katalog-bolimi" data-nav-filter="Ayollar ko‘zoynaklari" class="nav-item-link text-gray-700 dark:text-gray-200 hover:text-gold-600 dark:hover:text-gold-400 transition-colors whitespace-nowrap">
+            Ayollar
+          </a>
+          <a href="#katalog-bolimi" data-nav-filter="Aksessuarlar" class="nav-item-link text-gray-700 dark:text-gray-200 hover:text-gold-600 dark:hover:text-gold-400 transition-colors whitespace-nowrap">
+            Aksessuarlar
+          </a>
+          <a href="#biz-haqimizda" data-nav-target="about" class="nav-item-link text-gray-700 dark:text-gray-200 hover:text-gold-600 dark:hover:text-gold-400 transition-colors whitespace-nowrap">
+            Biz haqimizda
+          </a>
+          <a href="#aloqa-bolimi" data-nav-target="contact" class="nav-item-link text-gray-700 dark:text-gray-200 hover:text-gold-600 dark:hover:text-gold-400 transition-colors whitespace-nowrap">
+            Aloqa
+          </a>
+        </nav>
+
+        <!-- Navbar Action Controls (Qidiruv, Kun/Tun, Sevimlilar, Savatcha, Mobil Menyu) -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+
+          <!-- Qidiruv tugmasi -->
+          <button id="navbarSearchBtn" type="button"
+                  title="Qidiruv"
+                  aria-label="Mahsulotlarni qidirish"
+                  class="p-2.5 rounded-xl border border-gray-200 dark:border-obsidian-850 bg-gray-50/80 dark:bg-obsidian-900 hover:border-gold-500 text-gray-700 dark:text-gray-200 hover:text-gold-600 dark:hover:text-gold-400 transition-all">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <!-- Kun / Tun rejimi tugmasi -->
+          <button id="themeToggleBtn" type="button"
+                  title="Kun / Tun rejimi"
+                  aria-label="Kun va tun rejimini almashtirish"
+                  class="p-2.5 rounded-xl border border-gray-200 dark:border-obsidian-850 bg-gray-50/80 dark:bg-obsidian-900 hover:border-gold-500 text-gray-700 dark:text-gold-400 transition-all">
+            <!-- Quyosh (Dark mode faol bo'lganda ko'rinadi) -->
+            <svg id="sunIcon" class="w-4 h-4 sm:w-5 sm:h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" stroke-linecap="round" />
+            </svg>
+            <!-- Oy (Light mode faol bo'lganda ko'rinadi) -->
+            <svg id="moonIcon" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <!-- Savatcha tugmasi + Hisoblagich -->
+          <button id="openCartBtn" type="button"
+                  aria-label="Savatchani ochish"
+                  class="relative flex items-center gap-2 px-3 py-2.5 rounded-xl bg-obsidian-950 dark:bg-gold-500 text-white dark:text-obsidian-950 font-medium text-xs sm:text-sm hover:opacity-95 transition-all shadow-sm">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="hidden md:inline">Savatcha</span>
+            <span id="cartBadgeCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold bg-gold-500 dark:bg-obsidian-950 text-obsidian-950 dark:text-gold-400">
+              0
+            </span>
+          </button>
+
+          <!-- Mobil Hamburger Menyu tugmasi -->
+          <button id="mobileMenuBtn" type="button"
+                  aria-label="Menyuni ochish"
+                  aria-expanded="false"
+                  class="xl:hidden p-2.5 rounded-xl border border-gray-200 dark:border-obsidian-850 bg-gray-50/80 dark:bg-obsidian-900 text-gray-800 dark:text-gray-200 hover:border-gold-500 transition-all">
+            <svg id="hamburgerOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+            </svg>
+            <svg id="hamburgerCloseIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Ochiladigan Tezkor Qidiruv Paneli (Navbar ostida) -->
+      <div id="navbarSearchBar" class="hidden pb-4 pt-1 border-t border-gray-200/80 dark:border-obsidian-850">
+        <div class="relative max-w-2xl mx-auto flex items-center gap-2">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+            </svg>
+            <input id="quickSearchInput" type="text"
+                   placeholder="Masalan: Aviator, Titan, Quyosh, Sport, Bolalar..."
+                   class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-gray-100 dark:bg-obsidian-900 border border-gray-200 dark:border-obsidian-850 text-sm text-obsidian-950 dark:text-white placeholder-gray-400 focus:outline-none focus:border-gold-500 transition-colors" />
+            <button id="clearQuickSearchBtn" type="button" title="Tozalash"
+                    class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gold-600 text-xs font-medium">
+              Tozalash
+            </button>
+          </div>
+          <button id="closeSearchBarBtn" type="button"
+                  class="px-3 py-2.5 rounded-xl text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-obsidian-850 transition-colors">
+            Yopish
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobil Navigatsiya Menyusi -->
+    <div id="mobileNavDrawer" class="hidden xl:hidden bg-white dark:bg-obsidian-950 border-b border-gray-200 dark:border-obsidian-850 shadow-xl">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col divide-y divide-gray-100 dark:divide-obsidian-850 text-sm font-medium">
+        <a href="#bosh-sahifa" data-mobile-nav="home" class="py-3 text-gray-800 dark:text-gray-100 hover:text-gold-600 dark:hover:text-gold-400 flex items-center justify-between">
+          <span>Bosh sahifa</span><span class="text-gold-500">→</span>
+        </a>
+        <a href="#katalog-bolimi" data-mobile-filter="Barchasi" class="py-3 text-gray-800 dark:text-gray-100 hover:text-gold-600 dark:hover:text-gold-400 flex items-center justify-between">
+          <span>Barcha ko‘zoynaklar</span><span class="text-gold-500">→</span>
+        </a>
+        <a href="#katalog-bolimi" data-mobile-filter="Ko‘rish uchun ko‘zoynaklar" class="py-3 text-gray-800 dark:text-gray-100 hover:text-gold-600 dark:hover:text-gold-400 flex items-center justify-between">
+          <span>Ko‘rish uchun ko‘zoynaklar</span><span class="text-gold-500">→</span>
+        </a>
+        <a href="#katalog-bolimi" data-mobile-filter="Quyoshdan himoyalovchi ko‘zoynaklar" class="py-3 text-gray-800 dark:text-gray-100 hover:text-gold-600 dark:hover:text-gold-400 flex items-center justify-between">
+          <span>Quyoshdan himoyalovchi ko‘zoynaklar</span><span class="text-gold-500">→</span>
+        </a>
+        <a href="#katalog-bolimi" data-mobile-filter="Erkaklar ko‘zoynaklari" class="py-3 text-gray-800 dark:text-gray-100 hover:text-gold-600 dark:hover:text-gold-400 flex items-center justify-between">
+          <span>Erkaklar</span><span class="text-gold-500">→</span>
+        </a>
+        <a href="#katalog-bolimi" data-mobile-filter="Ayollar ko‘zoynaklari" class="py-3 text-gray-800 dark:text-gray-100 hover:text-gold-600 dark:hover:text-gold-400 flex items-center justify-between">
+          <span>Ayollar</span><span class="text-gold-500">→</span>
+        </a>
+        <a href="#katalog-bolimi" data-mobile-filter="Aksessuarlar" class="py-3 text-gray-800 dark:text-gray-100 hover:text-gold-600 dark:hover:text-gold-400 flex items-center justify-between">
+          <span>Aksessuarlar</span><span class="text-gold-500">→</span>
+        </a>
+        <a href="#biz-haqimizda" data-mobile-nav="about" class="py-3 text-gray-800 dark:text-gray-100 hover:text-gold-600 dark:hover:text-gold-400 flex items-center justify-between">
+          <span>Biz haqimizda</span><span class="text-gold-500">→</span>
+        </a>
+        <a href="#aloqa-bolimi" data-mobile-nav="contact" class="py-3 text-gray-800 dark:text-gray-100 hover:text-gold-600 dark:hover:text-gold-400 flex items-center justify-between">
+          <span>Aloqa</span><span class="text-gold-500">→</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="bosh-sahifa" class="pt-16 lg:pt-20">
+
+    <!-- =====================================================================
+         2. HERO SECTION (KATTA PREMIUM BOSH SAHIFA)
+         ===================================================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-gray-50 via-white to-gray-50/70 dark:from-obsidian-950 dark:via-obsidian-900 dark:to-obsidian-950 border-b border-gray-200/70 dark:border-obsidian-850">
+      <!-- Dekorativ oltin nur dog'lari -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-gold-600/10 blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Chap taraf: Sarlavha, Tagline va Tugmalar -->
+          <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold-500/35 bg-gold-500/10 text-gold-700 dark:text-gold-300 text-xs font-semibold tracking-wider uppercase">
+              <span class="w-2 h-2 rounded-full bg-gold-500 animate-pulse"></span>
+              Yangi 2026 Premium Kolleksiya
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl xl:text-[54px] font-bold tracking-tight leading-[1.12] text-obsidian-950 dark:text-white">
+              KO‘RINISHINGIZNI YANGI DARAJAGA OLIB CHIQING
+            </h1>
+
+            <p class="text-base sm:text-xl text-gray-600 dark:text-gray-300 font-normal max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              Har bir nigohda uslub, har bir detalda sifat.
+            </p>
+
+            <p class="text-sm text-gray-500 dark:text-gray-400 max-w-xl mx-auto lg:mx-0">
+              Italyan atsetati, yapon titani va UV400 optik linzalar bilan ishlangan 32 xil eksklyuziv model. Kundalik qulaylik va hashamatli ko‘rinish bir joyda.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <button id="heroCollectionBtn" type="button"
+                      class="btn-gold w-full sm:w-auto px-7 py-3.5 rounded-xl text-sm sm:text-base flex items-center justify-center gap-2">
+                <span>Kolleksiyani ko‘rish</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path d="M5 12h14m-6-6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+
+              <button id="heroShopNowBtn" type="button"
+                      class="w-full sm:w-auto px-7 py-3.5 rounded-xl text-sm sm:text-base font-semibold border border-obsidian-950/20 dark:border-white/20 bg-white dark:bg-obsidian-850 text-obsidian-950 dark:text-white hover:border-gold-500 dark:hover:border-gold-400 transition-all flex items-center justify-center gap-2">
+                <span>Xarid qilish</span>
+              </button>
+            </div>
+
+            <!-- Qisqa ko'rsatkichlar -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gray-200/80 dark:border-obsidian-850 max-w-md mx-auto lg:mx-0 text-left">
+              <div>
+                <div class="text-xl sm:text-2xl font-bold text-obsidian-950 dark:text-white">32+</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400">Noyob modellar</div>
+              </div>
+              <div>
+                <div class="text-xl sm:text-2xl font-bold text-gold-600 dark:text-gold-400">100%</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400">UV400 himoya</div>
+              </div>
+              <div>
+                <div class="text-xl sm:text-2xl font-bold text-obsidian-950 dark:text-white">24 soat</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400">Tezkor yetkazish</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- O'ng taraf: Zamonaviy ko'zoynak vizual kartasi -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-obsidian-900 via-obsidian-950 to-black text-white border border-gold-500/30 shadow-2xl overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(200,164,93,0.22),transparent_60%)]"></div>
+
+              <div class="relative z-10 flex items-center justify-between text-xs text-gray-300 mb-4">
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/10 tracking-wide">
+                  LUXE SIGNATURE • TITANIUM GOLD
+                </span>
+                <span class="text-gold-400 font-semibold">4.9 ★ (240+ sharh)</span>
+              </div>
+
+              <div class="hero-float relative z-10 my-2">
+                <img id="heroEyewearImg"
+                     src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=900&q=85"
+                     alt="LUXE VISION Sovereign Oltin Titan Aviator Ko‘zoynagi"
+                     class="w-full h-56 sm:h-72 object-cover rounded-2xl mx-auto drop-shadow-[0_20px_35px_rgba(200,164,93,0.25)]" />
+              </div>
+
+              <div class="relative z-10 mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <div class="text-xs text-gray-400">Tanlangan model</div>
+                  <div class="font-serif text-lg sm:text-xl font-semibold text-white">Sovereign Gold Aviator</div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-gold-400 font-bold text-base sm:text-lg">1 650 000 so‘m</span>
+                  <button id="heroFeaturedQuickViewBtn" type="button"
+                          class="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-bold transition-colors">
+                    Ko‘rish
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. BRENDLAR / HAMKOR ATELYELAR LENTASI
+         ===================================================================== -->
+    <section id="brendlar" class="py-8 bg-gray-50/70 dark:bg-obsidian-900/60 border-b border-gray-200/70 dark:border-obsidian-850">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-center md:justify-between gap-x-8 gap-y-4 text-gray-400 dark:text-gray-500">
+          <span class="text-xs uppercase tracking-[0.25em] font-semibold text-gray-500 dark:text-gray-400">
+            Tanlangan Optik Yo‘nalishlar:
+          </span>
+          <span class="font-serif text-base sm:text-lg tracking-[0.18em] font-semibold hover:text-gold-600 dark:hover:text-gold-400 transition-colors">AURELIA</span>
+          <span class="font-serif text-base sm:text-lg tracking-[0.18em] font-semibold hover:text-gold-600 dark:hover:text-gold-400 transition-colors">MONTECRISTO</span>
+          <span class="font-serif text-base sm:text-lg tracking-[0.18em] font-semibold hover:text-gold-600 dark:hover:text-gold-400 transition-colors">KRONOS TITAN</span>
+          <span class="font-serif text-base sm:text-lg tracking-[0.18em] font-semibold hover:text-gold-600 dark:hover:text-gold-400 transition-colors">VELOCE SPORT</span>
+          <span class="font-serif text-base sm:text-lg tracking-[0.18em] font-semibold hover:text-gold-600 dark:hover:text-gold-400 transition-colors">SOLIS OPTICS</span>
+          <span class="font-serif text-base sm:text-lg tracking-[0.18em] font-semibold hover:text-gold-600 dark:hover:text-gold-400 transition-colors">JUNIOR CARE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. TEZKOR SARALANGAN BO'LIMLAR (ENG KO'P SOTILGAN, YANGI, CHEGIRMA)
+         ===================================================================== -->
+    <section id="saralangan-bolimlar" class="py-14 sm:py-16 bg-white dark:bg-obsidian-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+
+        <!-- Sarlavha va tezkor filtr tugmalari -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600 dark:text-gold-400">Tanlangan to‘plamlar</span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold text-obsidian-950 dark:text-white mt-1">
+              Maxsus Ko‘rgazma Yo‘nalishlari
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-curated="bestseller"
+                    class="curated-pill px-4 py-2 rounded-xl text-xs font-semibold border border-gold-500 bg-gold-500 text-obsidian-950 transition-all">
+              Eng ko‘p sotilgan mahsulotlar
+            </button>
+            <button type="button" data-curated="new"
+                    class="curated-pill px-4 py-2 rounded-xl text-xs font-semibold border border-gray-200 dark:border-obsidian-850 bg-gray-50 dark:bg-obsidian-900 text-gray-700 dark:text-gray-200 hover:border-gold-500 transition-all">
+              Yangi kolleksiya
+            </button>
+            <button type="button" data-curated="discount"
+                    class="curated-pill px-4 py-2 rounded-xl text-xs font-semibold border border-gray-200 dark:border-obsidian-850 bg-gray-50 dark:bg-obsidian-900 text-gray-700 dark:text-gray-200 hover:border-gold-500 transition-all">
+              Chegirmalar
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 ta tanlangan mahsulot ko'rgazmasi -->
+        <div id="curatedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- JavaScript orqali to'ldiriladi -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. ASOSIY MAHSULOTLAR KATALOGI (32 TA MAHSULOT, QIDIRUV, FILTER, SARALASH)
+         ===================================================================== -->
+    <section id="katalog-bolimi" class="py-16 sm:py-20 bg-gray-50/80 dark:bg-obsidian-900/50 border-y border-gray-200/70 dark:border-obsidian-850">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Katalog sarlavhasi -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600 dark:text-gold-400">
+              To‘liq Katalog • 32 Modellar
+            </span>
+            <h2 id="catalogHeading" class="font-serif text-2xl sm:text-4xl font-bold text-obsidian-950 dark:text-white mt-1">
+              Barcha Ko‘zoynaklar
+            </h2>
+          </div>
+          <p id="catalogResultCount" class="text-sm text-gray-600 dark:text-gray-400 font-medium">
+            32 ta mahsulot ko‘rsatilmoqda
+          </p>
+        </div>
+
+        <!-- Qidiruv, Saralash va Chegirma filtri paneli -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-obsidian-900 border border-gray-200 dark:border-obsidian-850 shadow-sm mb-6 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+
+            <!-- Qidiruv inputi -->
+            <div class="md:col-span-5 relative">
+              <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+              </svg>
+              <input id="catalogSearchInput" type="text"
+                     placeholder="Nomi, tavsifi yoki turi bo‘yicha qidirish..."
+                     class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-50 dark:bg-obsidian-950 border border-gray-200 dark:border-obsidian-850 text-sm text-obsidian-950 dark:text-white placeholder-gray-400 focus:outline-none focus:border-gold-500 transition-colors" />
+            </div>
+
+            <!-- Saralash select -->
+            <div class="md:col-span-4">
+              <select id="catalogSortSelect" aria-label="Mahsulotlarni saralash"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-obsidian-950 border border-gray-200 dark:border-obsidian-850 text-sm text-obsidian-950 dark:text-white focus:outline-none focus:border-gold-500 transition-colors">
+                <option value="featured">Saralash: Tavsiya etilgan</option>
+                <option value="price-asc">Eng arzonidan eng qimmatigacha</option>
+                <option value="price-desc">Eng qimmatidan eng arzonigacha</option>
+                <option value="rating-desc">Reyting bo‘yicha (Eng yuqori)</option>
+              </select>
+            </div>
+
+            <!-- Faqat chegirmadagilar tugmasi -->
+            <div class="md:col-span-3 flex items-center">
+              <button id="discountOnlyBtn" type="button" aria-pressed="false"
+                      class="w-full py-2.5 px-4 rounded-xl text-sm font-medium border border-gray-200 dark:border-obsidian-850 bg-gray-50 dark:bg-obsidian-950 text-gray-700 dark:text-gray-200 hover:border-gold-500 transition-all flex items-center justify-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                <span>Chegirmadagilar</span>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- 8 Kategoriya + Barchasi + Aksessuarlar + Sevimlilar tugmalari -->
+          <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1 pt-1">
+            <!-- JavaScript orqali chiziladi -->
+          </div>
+        </div>
+
+        <!-- Mahsulotlar Gridi -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <!-- 32 ta mahsulot kartasi shu yerga render qilinadi -->
+        </div>
+
+        <!-- Qidiruv / Filter natijasi topilmasa ko'rsatiladigan bo'sh holat -->
+        <div id="emptyCatalogState" class="hidden text-center py-16 px-4 rounded-3xl bg-white dark:bg-obsidian-900 border border-dashed border-gray-300 dark:border-obsidian-850 mt-6">
+          <div class="w-14 h-14 rounded-2xl bg-gold-500/15 text-gold-600 dark:text-gold-400 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.35-4.35M8.5 11h5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-obsidian-950 dark:text-white">
+            Mos ko‘zoynak topilmadi
+          </h3>
+          <p class="text-sm text-gray-500 dark:text-gray-400 max-w-md mx-auto mt-2">
+            Kiritilgan qidiruv so‘zi yoki tanlangan filtr bo‘yicha mahsulot mavjud emas. Filtrlarni tozalab qayta urinib ko‘ring.
+          </p>
+          <button id="resetAllFiltersBtn" type="button"
+                  class="btn-gold mt-6 px-6 py-2.5 rounded-xl text-sm">
+            Barcha filtrlarni tiklash
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. BIZNING AFZALLIKLARIMIZ & BIZ HAQIMIZDA
+         ===================================================================== -->
+    <section id="biz-haqimizda" class="py-16 sm:py-24 bg-white dark:bg-obsidian-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+        <!-- Biz haqimizda -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600 dark:text-gold-400">
+              Biz haqimizda
+            </span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold text-obsidian-950 dark:text-white leading-tight">
+              Aniqlik, Uslub va Ko‘z Salomatligi Yo‘lida
+            </h2>
+            <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+              <strong class="text-obsidian-950 dark:text-white">LUXE VISION</strong> — bu kundalik hayot, biznes uchrashuvlar, faol sport va sayohatlar uchun yuqori aniqlikdagi optik yechimlarni taqdim etuvchi zamonaviy ko‘zoynaklar do‘koni. Biz har bir ramkaning muvozanati, burun yostiqchalarining yumshoqligi va linzalarning tiniqligiga alohida e’tibor qaratamiz.
+            </p>
+            <p class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+              Katalogimizdagi ko‘rish uchun optik ramkalar, qutblangan quyoshdan himoyalovchi modellar, yengil titan seriyalari va bolalar uchun xavfsiz ko‘zoynaklar yuqori sifat standartlari asosida tanlangan.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+            <div class="p-6 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200/80 dark:border-obsidian-850">
+              <div class="text-3xl font-serif font-bold text-gold-600 dark:text-gold-400">UV400</div>
+              <div class="text-sm font-semibold text-obsidian-950 dark:text-white mt-1">To‘liq Ultrabinafsha Himoya</div>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">UVA va UVB nurlaridan ishonchli mudofaa.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200/80 dark:border-obsidian-850">
+              <div class="text-3xl font-serif font-bold text-obsidian-950 dark:text-white">14g</div>
+              <div class="text-sm font-semibold text-obsidian-950 dark:text-white mt-1">Vaznsiz Yengillik</div>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">Kun bo‘yi bosimsiz taqish uchun muvozanatli ramkalar.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200/80 dark:border-obsidian-850">
+              <div class="text-3xl font-serif font-bold text-obsidian-950 dark:text-white">8</div>
+              <div class="text-sm font-semibold text-obsidian-950 dark:text-white mt-1">Ixtisoslashgan Kategoriya</div>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">Optik, quyosh, sport, hashamatli va bolalar modellari.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200/80 dark:border-obsidian-850">
+              <div class="text-3xl font-serif font-bold text-gold-600 dark:text-gold-400">100%</div>
+              <div class="text-sm font-semibold text-obsidian-950 dark:text-white mt-1">Sifat Nazorati</div>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">Har bir jo‘natma maxsus g‘ilof va mikrofibra bilan.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bizning afzalliklarimiz -->
+        <div>
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600 dark:text-gold-400">Afzalliklar</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian-950 dark:text-white mt-1">
+              Nima Uchun LUXE VISION?
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-6 rounded-2xl border border-gray-200 dark:border-obsidian-850 bg-gray-50/60 dark:bg-obsidian-900/70 hover:border-gold-500/60 transition-colors">
+              <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-600 dark:text-gold-400 flex items-center justify-center font-bold mb-4">01</div>
+              <h4 class="font-bold text-base text-obsidian-950 dark:text-white">Optik Aniqlik</h4>
+              <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">
+                Aksil-refleks qoplamali va qutblangan linzalar yorug‘lik chaqnashini kamaytiradi.
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl border border-gray-200 dark:border-obsidian-850 bg-gray-50/60 dark:bg-obsidian-900/70 hover:border-gold-500/60 transition-colors">
+              <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-600 dark:text-gold-400 flex items-center justify-center font-bold mb-4">02</div>
+              <h4 class="font-bold text-base text-obsidian-950 dark:text-white">Chidamli Materiallar</h4>
+              <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">
+                Gipoallergen titan, yuqori zichlikdagi atsetat va zarbaga chidamli polikarbonat.
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl border border-gray-200 dark:border-obsidian-850 bg-gray-50/60 dark:bg-obsidian-900/70 hover:border-gold-500/60 transition-colors">
+              <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-600 dark:text-gold-400 flex items-center justify-center font-bold mb-4">03</div>
+              <h4 class="font-bold text-base text-obsidian-950 dark:text-white">Qulay Tanlov</h4>
+              <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">
+                Har bir model uchun rang tanlash, batafsil tavsif va tezkor buyurtma berish imkoniyati.
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl border border-gray-200 dark:border-obsidian-850 bg-gray-50/60 dark:bg-obsidian-900/70 hover:border-gold-500/60 transition-colors">
+              <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-600 dark:text-gold-400 flex items-center justify-center font-bold mb-4">04</div>
+              <h4 class="font-bold text-base text-obsidian-950 dark:text-white">Himoyalangan Qadoq</h4>
+              <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">
+                Mustahkam sayohat g‘ilofi va maxsus linza artish matosi bilan birga yetkaziladi.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. YETKAZIB BERISH HAQIDA BO'LIMI
+         ===================================================================== -->
+    <section id="yetkazib-berish" class="py-14 sm:py-16 bg-gray-50 dark:bg-obsidian-900/60 border-y border-gray-200/70 dark:border-obsidian-850">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl p-6 sm:p-10 bg-obsidian-950 dark:bg-obsidian-900 text-white border border-gold-500/30 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Yetkazib berish haqida</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold">
+              O‘zbekiston Bo‘ylab Tezkor va Ehtiyotkor Yetkazish
+            </h3>
+            <p class="text-sm text-gray-300 leading-relaxed">
+              Toshkent shahri bo‘ylab kuryer orqali tezkor yetkazib berish, viloyatlarga esa ishonchli pochta va logistika xizmatlari orqali manzilingizgacha yetkazib beramiz. Buyurtmani qabul qilishda mahsulotni ko‘zdan kechirib, to‘lovni naqd yoki kelishilgan usulda amalga oshirishingiz mumkin.
+            </p>
+          </div>
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-gold-400 font-bold text-sm">Toshkent shahri</div>
+              <div class="text-xs text-gray-300 mt-1">1–24 soat ichida kuryer orqali yetkazib berish.</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-gold-400 font-bold text-sm">Viloyatlar bo‘ylab</div>
+              <div class="text-xs text-gray-300 mt-1">1–3 ish kuni davomida xavfsiz qadoqda yetkazish.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. MIJOZLAR FIKRLARI
+         ===================================================================== -->
+    <section id="mijozlar-fikrlari" class="py-16 sm:py-20 bg-white dark:bg-obsidian-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600 dark:text-gold-400">Tajribalar</span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold text-obsidian-950 dark:text-white mt-1">
+              Mijozlar Fikrlari
+            </h2>
+          </div>
+          <div class="text-sm text-gray-500 dark:text-gray-400">
+            O‘rtacha xaridor bahosi: <strong class="text-gold-600 dark:text-gold-400">4.9 / 5.0</strong>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="p-6 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200/80 dark:border-obsidian-850 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-gold-500 text-sm">★★★★★</span>
+                <span class="text-xs text-gray-400">Sovereign Gold Aviator</span>
+              </div>
+              <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                “Ramkasi juda yengil va burunga umuman bosim qilmaydi. Quyosh nurida ko‘zlarim charchamaydi, ko‘rinishi ham juda nafis.”
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-gray-200/70 dark:border-obsidian-850">
+              <div class="font-semibold text-sm text-obsidian-950 dark:text-white">Azizbek Karimov</div>
+              <div class="text-xs text-gray-500">Toshkent shahri</div>
+            </div>
+          </article>
+
+          <article class="p-6 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200/80 dark:border-obsidian-850 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-gold-500 text-sm">★★★★★</span>
+                <span class="text-xs text-gray-400">Celeste Cat-Eye Noir</span>
+              </div>
+              <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                “Cat-eye shakli yuz tuzilishiga juda chiroyli urg‘u beradi. G‘ilofi va artish matosi bilan birga tartibli yetkazib berildi.”
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-gray-200/70 dark:border-obsidian-850">
+              <div class="font-semibold text-sm text-obsidian-950 dark:text-white">Madina Rustamova</div>
+              <div class="text-xs text-gray-500">Samarqand shahri</div>
+            </div>
+          </article>
+
+          <article class="p-6 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200/80 dark:border-obsidian-850 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-gold-500 text-sm">★★★★★</span>
+                <span class="text-xs text-gray-400">AeroShield Sport Pro</span>
+              </div>
+              <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                “Yugurish va velosport paytida siljimaydi, shamol va quyoshdan yaxshi himoya qiladi. Narxiga nisbatan sifati a’lo darajada.”
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-gray-200/70 dark:border-obsidian-850">
+              <div class="font-semibold text-sm text-obsidian-950 dark:text-white">Javohir Tursunov</div>
+              <div class="text-xs text-gray-500">Farg‘ona shahri</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         9. FAQ SAVOL-JAVOBLAR (INTERAKTIV AKKORDEON)
+         ===================================================================== -->
+    <section id="faq-bolimi" class="py-16 sm:py-20 bg-gray-50/80 dark:bg-obsidian-900/50 border-t border-gray-200/70 dark:border-obsidian-850">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600 dark:text-gold-400">Savol-Javoblar</span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-obsidian-950 dark:text-white mt-1">
+            Ko‘p Beriladigan Savollar (FAQ)
+          </h2>
+        </div>
+
+        <div id="faqAccordion" class="space-y-3.5">
+          <!-- FAQ 1 -->
+          <div class="faq-item rounded-2xl bg-white dark:bg-obsidian-900 border border-gray-200 dark:border-obsidian-850 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-obsidian-950 dark:text-white">
+              <span>Quyoshdan himoyalovchi ko‘zoynaklar UV400 himoyaga egami?</span>
+              <span class="faq-icon text-gold-600 dark:text-gold-400 text-xl font-normal transition-transform duration-200">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-obsidian-850 pt-3">
+              Ha, katalogimizdagi quyoshdan himoyalovchi va sport ko‘zoynaklarning barchasi zararli UVA va UVB nurlaridan himoya qiluvchi linzalar bilan jihozlangan.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item rounded-2xl bg-white dark:bg-obsidian-900 border border-gray-200 dark:border-obsidian-850 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-obsidian-950 dark:text-white">
+              <span>Ko‘rish uchun ramkalarga keyinchalik dioptriy linza o‘rnatish mumkinmi?</span>
+              <span class="faq-icon text-gold-600 dark:text-gold-400 text-xl font-normal transition-transform duration-200">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-obsidian-850 pt-3">
+              Albatta. “Ko‘rish uchun ko‘zoynaklar” kategoriyasidagi barcha ramkalar optik retsept asosida linza o‘rnatishga moslashtirilgan.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item rounded-2xl bg-white dark:bg-obsidian-900 border border-gray-200 dark:border-obsidian-850 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-obsidian-950 dark:text-white">
+              <span>Buyurtma qanday rasmiylashtiriladi va to‘lov qanday amalga oshiriladi?</span>
+              <span class="faq-icon text-gold-600 dark:text-gold-400 text-xl font-normal transition-transform duration-200">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-obsidian-850 pt-3">
+              Mahsulotni savatchaga qo‘shing yoki “Sotib olish” tugmasini bosing. Ismingiz, telefon raqamingiz va manzilingizni kiritib buyurtma so‘rovini yuborasiz; operatorimiz siz bilan bog‘lanib, yetkazib berish va to‘lov tartibini kelishib oladi.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item rounded-2xl bg-white dark:bg-obsidian-900 border border-gray-200 dark:border-obsidian-850 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-obsidian-950 dark:text-white">
+              <span>Bolalar uchun ko‘zoynaklar xavfsiz va moslashuvchanmi?</span>
+              <span class="faq-icon text-gold-600 dark:text-gold-400 text-xl font-normal transition-transform duration-200">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-obsidian-850 pt-3">
+              Ha, “Bolalar ko‘zoynaklari” turkumidagi modellar egiluvchan, yengil va zarbaga chidamli materiallardan tayyorlangan bo‘lib, faol harakatlanishga mos.
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item rounded-2xl bg-white dark:bg-obsidian-900 border border-gray-200 dark:border-obsidian-850 overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-obsidian-950 dark:text-white">
+              <span>Savatchadagi mahsulotlar sahifa yangilanganda saqlanib qoladimi?</span>
+              <span class="faq-icon text-gold-600 dark:text-gold-400 text-xl font-normal transition-transform duration-200">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-sm text-gray-600 dark:text-gray-300 leading-relaxed border-t border-gray-100 dark:border-obsidian-850 pt-3">
+              Ha, savatcha tarkibi, sevimli mahsulotlar ro‘yxati hamda tanlangan kun/tun rejimi brauzeringizning localStorage xotirasida avtomatik saqlanadi.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         10. NEWSLETTER (YANGILIKLARGA OBUNA BO'LISH)
+         ===================================================================== -->
+    <section id="newsletter-bolimi" class="py-14 sm:py-16 bg-white dark:bg-obsidian-950 border-t border-gray-200/70 dark:border-obsidian-850">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl p-6 sm:p-10 bg-gray-50 dark:bg-obsidian-900 border border-gray-200 dark:border-obsidian-850 flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div class="max-w-xl text-center lg:text-left">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600 dark:text-gold-400">VIP Yangiliklar</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian-950 dark:text-white mt-1">
+              Yangi Kolleksiyalar va Maxsus Takliflardan Xabardor Bo‘ling
+            </h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">
+              Email manzilingizni qoldiring va mavsumiy kolleksiyalar hamda aksiyalar haqida birinchilardan bo‘lib biling.
+            </p>
+          </div>
+
+          <form id="newsletterForm" class="w-full lg:w-auto flex flex-col sm:flex-row gap-3 min-w-0 sm:min-w-[380px]">
+            <input id="newsletterEmail" type="email" required
+                   placeholder="Email manzilingizni kiriting"
+                   class="flex-1 px-4 py-3 rounded-xl bg-white dark:bg-obsidian-950 border border-gray-300 dark:border-obsidian-850 text-sm text-obsidian-950 dark:text-white placeholder-gray-400 focus:outline-none focus:border-gold-500" />
+            <button type="submit" class="btn-gold px-6 py-3 rounded-xl text-sm whitespace-nowrap">
+              Obuna bo‘lish
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       11. PROFESSIONAL FOOTER & ALOQA BO'LIMI
+       ===================================================================== -->
+  <footer id="aloqa-bolimi" class="bg-obsidian-950 text-gray-300 border-t border-obsidian-850">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+
+        <!-- Brend ma'lumoti -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-white text-obsidian-950 flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6.5" cy="14" r="3.5" />
+                <circle cx="17.5" cy="14" r="3.5" />
+                <path d="M10 14h4" />
+              </svg>
+            </span>
+            <span class="font-serif text-xl font-bold tracking-[0.14em] text-white">
+              LUXE <span class="text-gold-400">VISION</span>
+            </span>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Zamonaviy uslub, yuqori sifatli optika va ishonchli xizmatni birlashtirgan premium ko‘zoynaklar internet-do‘koni.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <button id="footerThemeBtn" type="button"
+                    class="px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-gold-400 transition-colors">
+              Kun / Tun rejimini almashtirish
+            </button>
+          </div>
+        </div>
+
+        <!-- Tezkor havolalar -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider">Bo‘limlar</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#bosh-sahifa" data-nav-target="home" class="hover:text-gold-400 transition-colors">Bosh sahifa</a></li>
+            <li><a href="#katalog-bolimi" data-nav-filter="Barchasi" class="hover:text-gold-400 transition-colors">Barcha ko‘zoynaklar</a></li>
+            <li><a href="#katalog-bolimi" data-nav-filter="Ko‘rish uchun ko‘zoynaklar" class="hover:text-gold-400 transition-colors">Ko‘rish uchun ko‘zoynaklar</a></li>
+            <li><a href="#katalog-bolimi" data-nav-filter="Quyoshdan himoyalovchi ko‘zoynaklar" class="hover:text-gold-400 transition-colors">Quyoshdan himoyalovchi</a></li>
+            <li><a href="#biz-haqimizda" data-nav-target="about" class="hover:text-gold-400 transition-colors">Biz haqimizda</a></li>
+          </ul>
+        </div>
+
+        <!-- Kategoriyalar -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider">Yo‘nalishlar</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#katalog-bolimi" data-nav-filter="Erkaklar ko‘zoynaklari" class="hover:text-gold-400 transition-colors">Erkaklar</a></li>
+            <li><a href="#katalog-bolimi" data-nav-filter="Ayollar ko‘zoynaklari" class="hover:text-gold-400 transition-colors">Ayollar</a></li>
+            <li><a href="#katalog-bolimi" data-nav-filter="Sport ko‘zoynaklari" class="hover:text-gold-400 transition-colors">Sport</a></li>
+            <li><a href="#katalog-bolimi" data-nav-filter="Premium va Luxury ko‘zoynaklar" class="hover:text-gold-400 transition-colors">Premium & Luxury</a></li>
+            <li><a href="#katalog-bolimi" data-nav-filter="Bolalar ko‘zoynaklari" class="hover:text-gold-400 transition-colors">Bolalar</a></li>
+          </ul>
+        </div>
+
+        <!-- Aloqa ma'lumotlari -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider">Aloqa</h4>
+          <ul class="space-y-2.5 text-sm text-gray-400">
+            <li>Manzil: Amir Temur ko‘chasi 108, Toshkent</li>
+            <li>Telefon: <a href="tel:+998712004567" class="text-white hover:text-gold-400">+998 (71) 200-45-67</a></li>
+            <li>Email: <a href="mailto:info@luxevision.uz" class="text-white hover:text-gold-400">info@luxevision.uz</a></li>
+            <li>Ish vaqti: Dushanba – Yakshanba, 09:00 – 21:00</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <p>© <span id="currentYear">2026</span> LUXE VISION. Barcha huquqlar himoyalangan.</p>
+        <p>Har bir nigohda uslub, har bir detalda sifat.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       12. SLIDE-OVER SAVATCHA DRAWER (TO'LIQ ISHLAYDIGAN)
+       ===================================================================== -->
+  <div id="cartDrawerOverlay" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs transition-opacity">
+    <aside id="cartDrawerPanel"
+           role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle"
+           class="fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-obsidian-950 text-obsidian-950 dark:text-white shadow-2xl border-l border-gray-200 dark:border-obsidian-850 flex flex-col justify-between transition-transform duration-300 translate-x-full">
+
+      <!-- Savatcha sarlavhasi -->
+      <div class="px-5 py-4 border-b border-gray-200 dark:border-obsidian-850 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <h2 id="cartDrawerTitle" class="font-serif text-xl font-bold">Savatcha</h2>
+          <span id="cartDrawerCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold-500/20 text-gold-700 dark:text-gold-300">
+            0 ta
+          </span>
+        </div>
+        <button id="closeCartBtn" type="button" aria-label="Savatchani yopish"
+                class="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-obsidian-900 text-gray-500 dark:text-gray-300 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Savatcha mahsulotlari ro'yxati -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+        <!-- JS orqali render qilinadi -->
+      </div>
+
+      <!-- Savatcha bo'sh bo'lganda ko'rinadigan holat -->
+      <div id="cartEmptyState" class="hidden flex-1 flex flex-col items-center justify-center px-6 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-gray-100 dark:bg-obsidian-900 text-gold-500 flex items-center justify-center mb-4">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-lg font-bold text-obsidian-950 dark:text-white">Savatchangiz hozircha bo‘sh</h3>
+        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1.5 max-w-xs">
+          Katalogimizdagi ko‘zoynaklardan o‘zingizga mosini tanlang va savatchaga qo‘shing.
+        </p>
+        <button id="cartBrowseCatalogBtn" type="button" class="btn-gold mt-5 px-6 py-2.5 rounded-xl text-sm">
+          Ko‘zoynaklarni ko‘rish
+        </button>
+      </div>
+
+      <!-- Savatcha pastki jami va buyurtma tugmasi -->
+      <div id="cartFooterSummary" class="p-5 border-t border-gray-200 dark:border-obsidian-850 bg-gray-50/90 dark:bg-obsidian-900/90 space-y-4">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-gray-600 dark:text-gray-400">Umumiy summa:</span>
+          <span id="cartSubtotalAmount" class="text-lg font-bold text-obsidian-950 dark:text-gold-400">0 so‘m</span>
+        </div>
+        <div class="flex gap-2.5">
+          <button id="clearCartBtn" type="button"
+                  class="px-4 py-3 rounded-xl text-xs font-semibold border border-gray-300 dark:border-obsidian-850 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-obsidian-850 transition-colors">
+            Tozalash
+          </button>
+          <button id="proceedCheckoutBtn" type="button"
+                  class="btn-gold flex-1 py-3 px-5 rounded-xl text-sm">
+            Buyurtma rasmiylashtirish
+          </button>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       13. MAHSULOT BATAFSIL KO'RISH MODALI
+       ===================================================================== -->
+  <div id="productDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/70 backdrop-blur-xs overflow-y-auto">
+    <div id="productDetailCard"
+         role="dialog" aria-modal="true" aria-labelledby="detailModalTitle"
+         class="relative w-full max-w-4xl rounded-3xl bg-white dark:bg-obsidian-900 text-obsidian-950 dark:text-white border border-gray-200 dark:border-obsidian-850 shadow-2xl overflow-hidden my-auto">
+
+      <!-- Yopish tugmasi -->
+      <button id="closeDetailModalBtn" type="button" aria-label="Batafsil oynani yopish"
+              class="absolute top-4 right-4 z-20 p-2.5 rounded-full bg-gray-100 dark:bg-obsidian-850 text-gray-700 dark:text-gray-200 hover:bg-gold-500 hover:text-obsidian-950 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <!-- Chap ustun: Katta rasm va texnik xususiyatlar -->
+        <div class="md:col-span-6 p-6 sm:p-8 bg-gray-50 dark:bg-obsidian-950/70 flex flex-col justify-between border-b md:border-b-0 md:border-r border-gray-200 dark:border-obsidian-850">
+          <div class="flex items-center justify-between mb-3">
+            <span id="detailCategoryBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-gold-500/15 text-gold-700 dark:text-gold-300">
+              Kategoriya
+            </span>
+            <span id="detailRatingBadge" class="text-sm font-bold text-gold-600 dark:text-gold-400">
+              4.9 ★
+            </span>
+          </div>
+
+          <div class="my-4 flex items-center justify-center min-h-[210px]">
+            <img id="detailProductImg" src="" alt="" class="max-h-56 w-full object-contain drop-shadow-lg" />
+          </div>
+
+          <!-- Xususiyatlar ro'yxati -->
+          <div id="detailSpecsGrid" class="grid grid-cols-2 gap-2.5 pt-4 border-t border-gray-200 dark:border-obsidian-850 text-xs">
+            <!-- JS orqali to'ldiriladi -->
+          </div>
+        </div>
+
+        <!-- O'ng ustun: Nomi, narxi, tavsifi, rang, miqdor va tugmalar -->
+        <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <h2 id="detailModalTitle" class="font-serif text-2xl sm:text-3xl font-bold pr-8">
+              Mahsulot nomi
+            </h2>
+
+            <div class="flex items-baseline gap-3">
+              <span id="detailCurrentPrice" class="text-2xl font-bold text-obsidian-950 dark:text-gold-400">
+                0 so‘m
+              </span>
+              <span id="detailOldPrice" class="text-sm line-through text-gray-400 hidden">
+                0 so‘m
+              </span>
+              <span id="detailDiscountBadge" class="px-2 py-0.5 rounded-md text-xs font-bold bg-red-500/15 text-red-600 dark:text-red-400 hidden">
+                -0%
+              </span>
+            </div>
+
+            <p id="detailDescription" class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+              Tavsif
+            </p>
+
+            <!-- Rang tanlash -->
+            <div class="pt-2">
+              <div class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">
+                Rang: <span id="detailSelectedColorName" class="text-obsidian-950 dark:text-white">Qora</span>
+              </div>
+              <div id="detailColorSwatches" class="flex flex-wrap gap-2.5">
+                <!-- JS orqali yaratiladi -->
+              </div>
+            </div>
+
+            <!-- Miqdor tanlash -->
+            <div class="pt-2 flex items-center gap-4">
+              <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                Miqdor:
+              </span>
+              <div class="inline-flex items-center rounded-xl border border-gray-300 dark:border-obsidian-700 bg-gray-50 dark:bg-obsidian-950">
+                <button id="detailQtyMinus" type="button" class="px-3.5 py-2 text-sm font-bold hover:text-gold-500">−</button>
+                <span id="detailQtyValue" class="px-3.5 py-2 text-sm font-semibold">1</span>
+                <button id="detailQtyPlus" type="button" class="px-3.5 py-2 text-sm font-bold hover:text-gold-500">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Harakat tugmalari -->
+          <div class="space-y-2.5 pt-4 border-t border-gray-200 dark:border-obsidian-850">
+            <div class="flex gap-2.5">
+              <button id="detailAddToCartBtn" type="button"
+                      class="flex-1 py-3 px-4 rounded-xl bg-obsidian-950 dark:bg-white text-white dark:text-obsidian-950 font-semibold text-sm hover:opacity-90 transition-opacity">
+                Savatchaga qo‘shish
+              </button>
+              <button id="detailWishlistBtn" type="button" aria-label="Sevimlilarga qo‘shish"
+                      class="p-3 rounded-xl border border-gray-300 dark:border-obsidian-700 hover:border-gold-500 text-gray-700 dark:text-gray-200 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+            <button id="detailBuyNowBtn" type="button" class="btn-gold w-full py-3 px-4 rounded-xl text-sm">
+              Sotib olish
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       14. BUYURTMA RASMIYLASHTIRISH (CHECKOUT) VA TASDIQLASH MODALI
+       ===================================================================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/70 backdrop-blur-xs overflow-y-auto">
+    <div id="checkoutModalCard"
+         role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle"
+         class="relative w-full max-w-2xl rounded-3xl bg-white dark:bg-obsidian-900 text-obsidian-950 dark:text-white border border-gray-200 dark:border-obsidian-850 shadow-2xl p-6 sm:p-8 my-auto">
+
+      <div class="flex items-center justify-between pb-4 border-b border-gray-200 dark:border-obsidian-850">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Buyurtma</span>
+          <h2 id="checkoutModalTitle" class="font-serif text-2xl font-bold">Buyurtma Berish</h2>
+        </div>
+        <button id="closeCheckoutModalBtn" type="button" aria-label="Buyurtma oynasini yopish"
+                class="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-obsidian-850 text-gray-500 dark:text-gray-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Buyurtma formasi -->
+      <form id="checkoutForm" class="mt-5 space-y-5" novalidate>
+        <!-- Tanlangan mahsulotlar qisqacha ro'yxati -->
+        <div class="p-4 rounded-2xl bg-gray-50 dark:bg-obsidian-950 border border-gray-200 dark:border-obsidian-850 space-y-2.5 max-h-48 overflow-y-auto">
+          <div class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+            Buyurtma tarkibi
+          </div>
+          <div id="checkoutItemsList" class="space-y-2 text-sm">
+            <!-- JS orqali to'ldiriladi -->
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="customerNameInput" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-1.5">
+              Ismingiz *
+            </label>
+            <input id="customerNameInput" type="text" required
+                   placeholder="Masalan: Sardorbek Alimov"
+                   class="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-obsidian-950 border border-gray-300 dark:border-obsidian-700 text-sm focus:outline-none focus:border-gold-500" />
+            <p id="customerNameError" class="text-xs text-red-500 mt-1 hidden">Iltimos, ismingizni kiriting.</p>
+          </div>
+
+          <div>
+            <label for="customerPhoneInput" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-1.5">
+              Telefon raqami *
+            </label>
+            <input id="customerPhoneInput" type="tel" required
+                   placeholder="+998 90 123 45 67"
+                   class="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-obsidian-950 border border-gray-300 dark:border-obsidian-700 text-sm focus:outline-none focus:border-gold-500" />
+            <p id="customerPhoneError" class="text-xs text-red-500 mt-1 hidden">Iltimos, to‘g‘ri telefon raqamini kiriting.</p>
+          </div>
+        </div>
+
+        <div>
+          <label for="customerAddressInput" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-1.5">
+            Yetkazib berish manzili *
+          </label>
+          <textarea id="customerAddressInput" rows="2" required
+                    placeholder="Shahar, tuman, ko‘cha, uy raqami yoki mo‘ljal"
+                    class="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-obsidian-950 border border-gray-300 dark:border-obsidian-700 text-sm focus:outline-none focus:border-gold-500"></textarea>
+          <p id="customerAddressError" class="text-xs text-red-500 mt-1 hidden">Iltimos, yetkazib berish manzilini kiriting.</p>
+        </div>
+
+        <!-- Eslatma: Soxta onlayn karta to'lovi da'vo qilinmaydi -->
+        <div class="p-3.5 rounded-xl bg-gold-500/10 border border-gold-500/30 text-xs text-gray-700 dark:text-gray-300">
+          <strong>Eslatma:</strong> Ushbu oyna buyurtma so‘rovini rasmiylashtirish uchun mo‘ljallangan. Buyurtma tasdiqlangach, menejerimiz bog‘lanib yetkazib berish va hisob-kitob tartibini kelishadi.
+        </div>
+
+        <div class="pt-3 border-t border-gray-200 dark:border-obsidian-850 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs text-gray-500 dark:text-gray-400">Buyurtma umumiy summasi:</div>
+            <div id="checkoutTotalAmount" class="text-xl sm:text-2xl font-bold text-gold-600 dark:text-gold-400">0 so‘m</div>
+          </div>
+          <button id="confirmOrderBtn" type="submit" class="btn-gold px-7 py-3.5 rounded-xl text-sm">
+            Buyurtmani tasdiqlash
+          </button>
+        </div>
+      </form>
+
+      <!-- Buyurtma tasdiqlanganidan keyingi oyna -->
+      <div id="orderSuccessView" class="hidden py-6 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-obsidian-950 dark:text-white">
+          Buyurtmangiz Qabul Qilindi!
+        </h3>
+        <p class="text-sm text-gray-600 dark:text-gray-300 max-w-md mx-auto">
+          Buyurtma raqami: <strong id="confirmedOrderId" class="text-gold-600 dark:text-gold-400">#LV-0000</strong>. Tez orada ko‘rsatilgan telefon raqami orqali bog‘lanamiz.
+        </p>
+
+        <div class="p-4 rounded-2xl bg-gray-50 dark:bg-obsidian-950 border border-gray-200 dark:border-obsidian-850 text-left max-w-md mx-auto text-xs sm:text-sm space-y-1.5">
+          <div><span class="text-gray-500">Xaridor:</span> <strong id="confirmedCustomerName"></strong></div>
+          <div><span class="text-gray-500">Telefon:</span> <strong id="confirmedCustomerPhone"></strong></div>
+          <div><span class="text-gray-500">Manzil:</span> <strong id="confirmedCustomerAddress"></strong></div>
+          <div><span class="text-gray-500">Jami summa:</span> <strong id="confirmedOrderTotal" class="text-gold-600 dark:text-gold-400"></strong></div>
+        </div>
+
+        <button id="closeOrderSuccessBtn" type="button" class="btn-gold px-7 py-3 rounded-xl text-sm mt-2">
+          Xaridni davom ettirish
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       15. TOAST BILDIRISHNOMA KONTEYNERI
+       ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 max-w-sm w-full px-4 sm:px-0 pointer-events-none">
+    <!-- JS orqali bildirishnomalar qo'shiladi -->
+  </div>
+
+  <!-- =====================================================================
+       16. ASOSIY VANILLA JAVASCRIPT MANTIQI
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         A. FOTOREALISTIK ZAXIRA RASM VA HAQIQIY KO'ZOYNAK FOTOSURATLARI
+         Barcha rasmlar haqiqiy ko'zoynak / quyosh ko'zoynagi / optik ramka /
+         ko'zoynak g'ilofi va aksessuar fotosuratlari bo'lishini ta'minlaydi.
+         ===================================================================== */
+      function buildPhotoFallbackDataUri(caption = 'LUXE VISION EYEWEAR') {
+        // Zaxira rasm ham ko'zoynak studiya fotosurati ko'rinishida (gradient yorug'lik va linza effekti)
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+            <defs>
+              <linearGradient id="studioBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1E2028"/>
+                <stop offset="55%" stop-color="#111216"/>
+                <stop offset="100%" stop-color="#2A2315"/>
+              </linearGradient>
+              <radialGradient id="goldGlow" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#D4B26A" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#0A0A0C" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="lensSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.28"/>
+                <stop offset="50%" stop-color="#C8A45D" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#0A0A0C" stop-opacity="0.65"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="260" rx="18" fill="url(#studioBg)"/>
+            <rect width="400" height="260" rx="18" fill="url(#goldGlow)"/>
+            <ellipse cx="145" cy="128" rx="54" ry="38" fill="url(#lensSheen)" stroke="#D4B26A" stroke-width="4.5"/>
+            <ellipse cx="255" cy="128" rx="54" ry="38" fill="url(#lensSheen)" stroke="#D4B26A" stroke-width="4.5"/>
+            <path d="M199 116 Q200 110 201 116" fill="none" stroke="#E5CA8D" stroke-width="4" stroke-linecap="round"/>
+            <line x1="56" y1="112" x2="92" y2="122" stroke="#D4B26A" stroke-width="4" stroke-linecap="round"/>
+            <line x1="308" y1="122" x2="344" y2="112" stroke="#D4B26A" stroke-width="4" stroke-linecap="round"/>
+            <text x="200" y="218" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" letter-spacing="3" fill="#E5CA8D" opacity="0.85">${escapeHTML(caption)}</text>
+          </svg>
+        `.trim();
+
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      // Rasmlar yuklanmasa ishlaydigan zaxira rasm
+      const FALLBACK_EYEWEAR_IMAGE = buildPhotoFallbackDataUri('LUXE VISION STUDIO');
+
+      // Har bir ko'zoynak turi, ramka shakli va aksessuar uchun alohida haqiqiy fotosuratlar
+      const REAL_EYEWEAR_PHOTOS = {
+        heroSignature: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=1000&q=85',
+        aviatorGold: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=800&q=85',
+        aviatorClassic: 'https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=800&q=85',
+        sunglassesDark: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=85',
+        sunglassesAmber: 'https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=800&q=85',
+        sunglassesPolarized: 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=800&q=85',
+        opticalClear: 'https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=800&q=85',
+        opticalRound: 'https://images.unsplash.com/photo-1591076482161-42ce6aa69f77?auto=format&fit=crop&w=800&q=85',
+        opticalSquare: 'https://images.unsplash.com/photo-1509695507497-903c140c43b0?auto=format&fit=crop&w=800&q=85',
+        opticalMinimal: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=85',
+        womenFashion: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=800&q=85',
+        womenSunglasses: 'https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=800&q=85',
+        womenCatEye: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=820&q=85',
+        menStyle: 'https://images.unsplash.com/photo-1556306535-0f09a537f0a3?auto=format&fit=crop&w=800&q=85',
+        menTitanium: 'https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=820&q=85',
+        sportEyewear: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=85',
+        sportActive: 'https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=820&q=85',
+        luxuryGold: 'https://images.unsplash.com/photo-1614715838608-dd527c46231d?auto=format&fit=crop&w=800&q=85',
+        kidsGlasses: 'https://images.unsplash.com/photo-1591076482161-42ce6aa69f77?auto=format&fit=crop&w=820&q=85',
+        caseAccessory: 'https://images.unsplash.com/photo-1582142306909-195724d33c74?auto=format&fit=crop&w=800&q=85',
+        clothAccessory: 'https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=820&q=85'
+      };
+
+      /* =====================================================================
+         B. 32 TA MAHSULOT KATALOGI (8 KATEGORIYA + AKSESSUARLAR TEGI)
+         ===================================================================== */
+      const PRODUCTS = [
+        // 1. KO'RISH UCHUN KO'ZOYNAKLAR (4 ta)
+        {
+          id: 'lv-01',
+          name: 'Claritas Titan Optik',
+          category: 'Ko‘rish uchun ko‘zoynaklar',
+          navGroup: 'optical',
+          price: 890000,
+          oldPrice: 1050000,
+          rating: 4.9,
+          badge: 'Chegirma',
+          isBestSeller: true,
+          isNew: false,
+          shortDesc: 'Yengil titan ramkali, kundalik o‘qish va kompyuter ishi uchun qulay optik model.',
+          fullDesc: 'Claritas Titan Optik ramkasi yuqori mustahkamlikdagi yapon titanidan ishlangan bo‘lib, uzoq muddatli o‘qish va kompyuterda ishlashda quloq va burunga bosim bermaydi. Retsept asosida linza o‘rnatishga to‘liq mos.',
+          specs: { linza: 'Aksil-refleks optik', ramka: 'Yapon Titani', himoya: 'Blue-Light Filter', vazn: '13g' },
+          colors: [
+            { name: 'Oltin', hex: '#C8A45D' },
+            { name: 'Grafit', hex: '#374151' },
+            { name: 'Kumush', hex: '#CBD5E1' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.opticalClear
+        },
+        {
+          id: 'lv-02',
+          name: 'Veritas Dumaloq Optik',
+          category: 'Ko‘rish uchun ko‘zoynaklar',
+          navGroup: 'optical',
+          price: 740000,
+          oldPrice: null,
+          rating: 4.8,
+          badge: 'Yangi',
+          isBestSeller: false,
+          isNew: true,
+          shortDesc: 'Klassik dumaloq shakldagi nafis optik ko‘zoynak, ziyoli va zamonaviy obraz uchun.',
+          fullDesc: 'Intellektual va sokin uslubni sevuvchilar uchun yaratilgan Veritas Dumaloq Optik modeli muvozanatli ko‘prik va yumshoq burchaklarga ega.',
+          specs: { linza: 'Shaffof optik', ramka: 'Atsetat + Metall', himoya: 'UV400', vazn: '16g' },
+          colors: [
+            { name: 'Toshbaqa', hex: '#78350F' },
+            { name: 'Qora', hex: '#111216' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.opticalRound
+        },
+        {
+          id: 'lv-03',
+          name: 'Metro Kvadrat Optik',
+          category: 'Ko‘rish uchun ko‘zoynaklar',
+          navGroup: 'optical',
+          price: 820000,
+          oldPrice: 960000,
+          rating: 4.7,
+          badge: 'Chegirma',
+          isBestSeller: false,
+          isNew: false,
+          shortDesc: 'Aniq geometrik chiziqli optik ramka, ofis va kundalik foydalanish uchun.',
+          fullDesc: 'Metro Kvadrat Optik yuz shakliga tartibli ifoda beradi. Mustahkam ilgaklari uzoq yillar davomida shaklini saqlaydi.',
+          specs: { linza: 'Optik bazis', ramka: 'Italyan Atsetat', himoya: 'Aksil-charchoq', vazn: '18g' },
+          colors: [
+            { name: 'To‘q kulrang', hex: '#4B5563' },
+            { name: 'Oltin', hex: '#C8A45D' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.opticalSquare
+        },
+        {
+          id: 'lv-04',
+          name: 'Aura Yengil Optik',
+          category: 'Ko‘rish uchun ko‘zoynaklar',
+          navGroup: 'optical',
+          price: 690000,
+          oldPrice: null,
+          rating: 4.8,
+          badge: 'Yangi',
+          isBestSeller: false,
+          isNew: true,
+          shortDesc: 'Minimalistik ingichka ramkali kundalik ko‘rish ko‘zoynagi.',
+          fullDesc: 'Aura Yengil Optik kundalik hujjatlar, kitob va ekran bilan ishlashda ko‘zga qulaylik yaratadi.',
+          specs: { linza: 'Ultra-tiniq', ramka: 'Beta-Titan', himoya: 'UV400', vazn: '12g' },
+          colors: [
+            { name: 'Bronza', hex: '#B68D3E' },
+            { name: 'Qora', hex: '#0A0A0C' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.menTitanium
+        },
+
+        // 2. QUYOSHDAN HIMOYALOVCHI KO'ZOYNAKLAR (4 ta)
+        {
+          id: 'lv-05',
+          name: 'Solis Polarized Aviator',
+          category: 'Quyoshdan himoyalovchi ko‘zoynaklar',
+          navGroup: 'sun',
+          price: 1180000,
+          oldPrice: 1450000,
+          rating: 4.9,
+          badge: 'Chegirma',
+          isBestSeller: true,
+          isNew: false,
+          shortDesc: 'UV400 va qutblangan linzali klassik aviator, yorqin quyoshda tiniq ko‘rinish.',
+          fullDesc: 'Solis Polarized Aviator asfalt, suv va shisha sirtlaridan qaytadigan ortiqcha yorug‘likni filtrlaydi. Haydovchilar va sayohatchilar uchun a’lo tanlov.',
+          specs: { linza: 'Polarized UV400', ramka: 'Zanglamas qotishma', himoya: '100% UVA/UVB', vazn: '19g' },
+          colors: [
+            { name: 'Oltin / Tutun', hex: '#C8A45D' },
+            { name: 'Qora / Kulrang', hex: '#111216' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.aviatorClassic
+        },
+        {
+          id: 'lv-06',
+          name: 'Riviera Quyosh Kvadrat',
+          category: 'Quyoshdan himoyalovchi ko‘zoynaklar',
+          navGroup: 'sun',
+          price: 980000,
+          oldPrice: null,
+          rating: 4.8,
+          badge: 'Yangi',
+          isBestSeller: false,
+          isNew: true,
+          shortDesc: 'Keng himoya linzali zamonaviy quyosh ko‘zoynagi, shahar va dam olish uchun.',
+          fullDesc: 'Riviera Quyosh Kvadrat yuzni yorqin quyosh nurlaridan ishonchli to‘sib, zamonaviy siluet yaratadi.',
+          specs: { linza: 'Tinted UV400', ramka: 'Premium Atsetat', himoya: 'UV400 Cat-3', vazn: '22g' },
+          colors: [
+            { name: 'Qora', hex: '#0A0A0C' },
+            { name: 'Oltin', hex: '#C8A45D' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.sunglassesDark
+        },
+        {
+          id: 'lv-07',
+          name: 'Oasis Dumaloq Quyosh',
+          category: 'Quyoshdan himoyalovchi ko‘zoynaklar',
+          navGroup: 'sun',
+          price: 870000,
+          oldPrice: 1020000,
+          rating: 4.7,
+          badge: 'Chegirma',
+          isBestSeller: false,
+          isNew: false,
+          shortDesc: 'Yumshoq dumaloq linzali quyoshdan himoyalovchi model, bahor-yoz mavsumiga mos.',
+          fullDesc: 'Oasis Dumaloq Quyosh yengil konstruksiyasi va quyoshdan himoyalovchi linzalari bilan ajralib turadi.',
+          specs: { linza: 'UV400 Himoya', ramka: 'Atsetat + Oltin', himoya: '100% UV', vazn: '17g' },
+          colors: [
+            { name: 'Kahrabo', hex: '#D97706' },
+            { name: 'Qora', hex: '#111216' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.sunglassesAmber
+        },
+        {
+          id: 'lv-08',
+          name: 'Horizon Browline Quyosh',
+          category: 'Quyoshdan himoyalovchi ko‘zoynaklar',
+          navGroup: 'sun',
+          price: 1090000,
+          oldPrice: null,
+          rating: 4.9,
+          badge: 'Tavsiya',
+          isBestSeller: true,
+          isNew: false,
+          shortDesc: 'Klassik browline uslubidagi quyosh ko‘zoynagi, nafis oltin detallar bilan.',
+          fullDesc: 'Horizon Browline Quyosh o‘zida vintage nafosat va zamonaviy quyosh himoyasini birlashtirgan.',
+          specs: { linza: 'Polarized UV400', ramka: 'Browline Atsetat', himoya: 'UV400', vazn: '20g' },
+          colors: [
+            { name: 'Qora / Oltin', hex: '#C8A45D' },
+            { name: 'Grafit', hex: '#374151' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.sunglassesPolarized
+        },
+
+        // 3. ERKAKLAR KO'ZOYNAKLARI (4 ta)
+        {
+          id: 'lv-09',
+          name: 'Kronos Erkaklar Browline',
+          category: 'Erkaklar ko‘zoynaklari',
+          navGroup: 'men',
+          price: 1120000,
+          oldPrice: 1290000,
+          rating: 4.9,
+          badge: 'Chegirma',
+          isBestSeller: true,
+          isNew: false,
+          shortDesc: 'Salobatli va jiddiy uslubdagi erkaklar browline ko‘zoynagi.',
+          fullDesc: 'Kronos Erkaklar Browline ishbilarmon va kundalik ko‘rinishga qat’iy xarakter bag‘ishlaydi.',
+          specs: { linza: 'UV400 / Optik mos', ramka: 'Mustahkam Atsetat', himoya: 'UV400', vazn: '21g' },
+          colors: [
+            { name: 'To‘q qora', hex: '#0A0A0C' },
+            { name: 'Oltin', hex: '#C8A45D' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.menStyle
+        },
+        {
+          id: 'lv-10',
+          name: 'Vanguard Kvadrat Titan',
+          category: 'Erkaklar ko‘zoynaklari',
+          navGroup: 'men',
+          price: 1240000,
+          oldPrice: null,
+          rating: 4.8,
+          badge: 'Yangi',
+          isBestSeller: false,
+          isNew: true,
+          shortDesc: 'Erkaklar uchun aniq burchakli kvadrat ramka, yuqori chidamlilik bilan.',
+          fullDesc: 'Vanguard Kvadrat Titan kundalik faol ritm va rasmiy uchrashuvlar uchun ishonchli hamroh.',
+          specs: { linza: 'Aksil-refleks', ramka: 'Titan Qotishma', himoya: 'UV400', vazn: '16g' },
+          colors: [
+            { name: 'Kulrang metall', hex: '#64748B' },
+            { name: 'Qora', hex: '#111216' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.opticalSquare
+        },
+        {
+          id: 'lv-11',
+          name: 'Admiral Klassik Aviator',
+          category: 'Erkaklar ko‘zoynaklari',
+          navGroup: 'men',
+          price: 1050000,
+          oldPrice: null,
+          rating: 4.8,
+          badge: 'Tavsiya',
+          isBestSeller: false,
+          isNew: false,
+          shortDesc: 'Erkaklar uchun ikki ko‘prikli klassik aviator modeli.',
+          fullDesc: 'Admiral Klassik Aviator o‘zining tanish geometriyasi va qulay o‘tirishi bilan ajralib turadi.',
+          specs: { linza: 'Polarized UV400', ramka: 'Metall Ramka', himoya: 'UV400', vazn: '19g' },
+          colors: [
+            { name: 'Kumush', hex: '#94A3B8' },
+            { name: 'Oltin', hex: '#C8A45D' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.aviatorClassic
+        },
+        {
+          id: 'lv-12',
+          name: 'Senator Rimless Erkaklar',
+          category: 'Erkaklar ko‘zoynaklari',
+          navGroup: 'men',
+          price: 960000,
+          oldPrice: 1140000,
+          rating: 4.7,
+          badge: 'Chegirma',
+          isBestSeller: false,
+          isNew: false,
+          shortDesc: 'Hoshiyasiz yengil erkaklar ko‘zoynagi, ortiqcha og‘irliksiz ko‘rinish.',
+          fullDesc: 'Senator Rimless yuzni ortiqcha yopmaydigan, minimalist va zamonaviy uslubni afzal ko‘ruvchilar uchun.',
+          specs: { linza: 'Yengil Polikarbonat', ramka: 'Hoshiyasiz Titan', himoya: 'UV400', vazn: '12g' },
+          colors: [
+            { name: 'Oltin', hex: '#C8A45D' },
+            { name: 'Grafit', hex: '#334155' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.menTitanium
+        },
+
+        // 4. AYOLLAR KO'ZOYNAKLARI (4 ta)
+        {
+          id: 'lv-13',
+          name: 'Celeste Cat-Eye Noir',
+          category: 'Ayollar ko‘zoynaklari',
+          navGroup: 'women',
+          price: 1150000,
+          oldPrice: 1380000,
+          rating: 5.0,
+          badge: 'Chegirma',
+          isBestSeller: true,
+          isNew: false,
+          shortDesc: 'Nafis ko‘tarilgan burchakli Cat-Eye ayollar ko‘zoynagi, hashamatli urg‘u bilan.',
+          fullDesc: 'Celeste Cat-Eye Noir ayollar obraziga nafislik va ishonch bag‘ishlaydi. Kundalik hamda maxsus chiqishlar uchun mos.',
+          specs: { linza: 'UV400 Himoya', ramka: 'Jilolangan Atsetat', himoya: '100% UVA/UVB', vazn: '18g' },
+          colors: [
+            { name: 'Qora / Oltin', hex: '#C8A45D' },
+            { name: 'Bordo', hex: '#881337' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.womenSunglasses
+        },
+        {
+          id: 'lv-14',
+          name: 'Aurelia Dumaloq Ayollar',
+          category: 'Ayollar ko‘zoynaklari',
+          navGroup: 'women',
+          price: 940000,
+          oldPrice: null,
+          rating: 4.9,
+          badge: 'Yangi',
+          isBestSeller: false,
+          isNew: true,
+          shortDesc: 'Yumshoq dumaloq shakldagi ayollar ko‘zoynagi, nafis oltin ko‘prikli.',
+          fullDesc: 'Aurelia Dumaloq Ayollar yengil va nazokatli dizayni bilan har qanday libos bilan uyg‘unlashadi.',
+          specs: { linza: 'UV400 / Aksil-refleks', ramka: 'Oltin + Atsetat', himoya: 'UV400', vazn: '16g' },
+          colors: [
+            { name: 'Shampan oltin', hex: '#D4B26A' },
+            { name: 'Pushti bronza', hex: '#BE185D' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.womenFashion
+        },
+        {
+          id: 'lv-15',
+          name: 'Vespera Nafis Cat-Eye',
+          category: 'Ayollar ko‘zoynaklari',
+          navGroup: 'women',
+          price: 1020000,
+          oldPrice: null,
+          rating: 4.8,
+          badge: 'Tavsiya',
+          isBestSeller: false,
+          isNew: false,
+          shortDesc: 'Zamonaviy ayollar cat-eye silueti, quyosh va kundalik sayrlar uchun.',
+          fullDesc: 'Vespera Nafis Cat-Eye qulay burun tayanchlari va chiroyli burchak chiziqlariga ega.',
+          specs: { linza: 'Tinted UV400', ramka: 'Premium Atsetat', himoya: 'UV400', vazn: '19g' },
+          colors: [
+            { name: 'To‘q jigarrang', hex: '#78350F' },
+            { name: 'Qora', hex: '#0A0A0C' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.womenCatEye
+        },
+        {
+          id: 'lv-16',
+          name: 'Lumina Ayollar Kvadrat',
+          category: 'Ayollar ko‘zoynaklari',
+          navGroup: 'women',
+          price: 890000,
+          oldPrice: 1050000,
+          rating: 4.7,
+          badge: 'Chegirma',
+          isBestSeller: false,
+          isNew: false,
+          shortDesc: 'Yumshoq burchakli ayollar kvadrat modeli, yorqin va toza ko‘rinish.',
+          fullDesc: 'Lumina Ayollar Kvadrat kundalik foydalanishda qulaylik va zamonaviy estetikani taqdim etadi.',
+          specs: { linza: 'UV400 Himoya', ramka: 'Yengil Atsetat', himoya: 'UV400', vazn: '17g' },
+          colors: [
+            { name: 'Oltin', hex: '#C8A45D' },
+            { name: 'Kulrang', hex: '#6B7280' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.opticalRound
+        },
+
+        // 5. UNISEX KO'ZOYNAKLAR (4 ta)
+        {
+          id: 'lv-17',
+          name: 'Nomad Unisex Aviator',
+          category: 'Unisex ko‘zoynaklari',
+          navGroup: 'unisex',
+          price: 990000,
+          oldPrice: null,
+          rating: 4.9,
+          badge: 'Yangi',
+          isBestSeller: true,
+          isNew: true,
+          shortDesc: 'Erkak va ayollar uchun birdek mos keluvchi universal aviator ko‘zoynak.',
+          fullDesc: 'Nomad Unisex Aviator barcha yuz shakllariga mos keladigan muvozanatli nisbatlarga ega.',
+          specs: { linza: 'Polarized UV400', ramka: 'Unisex Metall', himoya: 'UV400', vazn: '18g' },
+          colors: [
+            { name: 'Oltin', hex: '#C8A45D' },
+            { name: 'Qora', hex: '#111216' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.aviatorGold
+        },
+        {
+          id: 'lv-18',
+          name: 'Studio Unisex Dumaloq',
+          category: 'Unisex ko‘zoynaklari',
+          navGroup: 'unisex',
+          price: 850000,
+          oldPrice: 990000,
+          rating: 4.8,
+          badge: 'Chegirma',
+          isBestSeller: false,
+          isNew: false,
+          shortDesc: 'Ijodiy va erkin uslubdagi unisex dumaloq ko‘zoynak.',
+          fullDesc: 'Studio Unisex Dumaloq dizaynerlar, arxitektorlar va kundalik uslub ishqibozlari uchun yaratilgan.',
+          specs: { linza: 'UV400 Himoya', ramka: 'Atsetat', himoya: 'UV400', vazn: '17g' },
+          colors: [
+            { name: 'Qora', hex: '#0A0A0C' },
+            { name: 'Oltin', hex: '#C8A45D' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.opticalRound
+        },
+        {
+          id: 'lv-19',
+          name: 'Orbit Unisex Kvadrat',
+          category: 'Unisex ko‘zoynaklari',
+          navGroup: 'unisex',
+          price: 910000,
+          oldPrice: null,
+          rating: 4.7,
+          badge: 'Tavsiya',
+          isBestSeller: false,
+          isNew: false,
+          shortDesc: 'Universal kvadrat ramkali zamonaviy unisex ko‘zoynak.',
+          fullDesc: 'Orbit Unisex Kvadrat har qanday garderobga osongina moslashadigan ishonchli model.',
+          specs: { linza: 'UV400', ramka: 'Atsetat + Metall', himoya: 'UV400', vazn: '19g' },
+          colors: [
+            { name: 'Grafit', hex: '#374151' },
+            { name: 'Oltin', hex: '#C8A45D' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.sunglassesDark
+        },
+        {
+          id: 'lv-20',
+          name: 'Zenith Unisex Rimless',
+          category: 'Unisex ko‘zoynaklari',
+          navGroup: 'unisex',
+          price: 930000,
+          oldPrice: null,
+          rating: 4.8,
+          badge: 'Yangi',
+          isBestSeller: false,
+          isNew: true,
+          shortDesc: 'Engil va sezilmas hoshiyasiz unisex ko‘zoynak.',
+          fullDesc: 'Zenith Unisex Rimless ortiqcha bezaklarsiz sof va tiniq ko‘rinishni taqdim etadi.',
+          specs: { linza: 'Aksil-refleks UV400', ramka: 'Titan', himoya: 'UV400', vazn: '13g' },
+          colors: [
+            { name: 'Kumush', hex: '#CBD5E1' },
+            { name: 'Oltin', hex: '#C8A45D' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.opticalClear
+        },
+
+        // 6. SPORT KO'ZOYNAKLARI (4 ta)
+        {
+          id: 'lv-21',
+          name: 'AeroShield Sport Pro',
+          category: 'Sport ko‘zoynaklari',
+          navGroup: 'sport',
+          price: 1190000,
+          oldPrice: 1390000,
+          rating: 4.9,
+          badge: 'Chegirma',
+          isBestSeller: true,
+          isNew: false,
+          shortDesc: 'Yugurish, velosport va ochiq havodagi mashg‘ulotlar uchun sport ko‘zoynagi.',
+          fullDesc: 'AeroShield Sport Pro harakat paytida mahkam o‘rnashadi, shamol va quyosh nurlaridan keng burchakli himoya beradi.',
+          specs: { linza: 'Zarbaga chidamli UV400', ramka: 'TR90 Sport', himoya: 'UV400 Sport', vazn: '21g' },
+          colors: [
+            { name: 'Qora / Oltin', hex: '#C8A45D' },
+            { name: 'Qora / Qizil', hex: '#DC2626' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.sportEyewear
+        },
+        {
+          id: 'lv-22',
+          name: 'Pulse Velocity Sport',
+          category: 'Sport ko‘zoynaklari',
+          navGroup: 'sport',
+          price: 1040000,
+          oldPrice: null,
+          rating: 4.8,
+          badge: 'Yangi',
+          isBestSeller: false,
+          isNew: true,
+          shortDesc: 'Dinamik chiziqli sport ko‘zoynagi, faol harakat va sayohatlar uchun.',
+          fullDesc: 'Pulse Velocity Sport yengil va egiluvchan ramkaga ega bo‘lib, faol kundalik mashqlar uchun yaratilgan.',
+          specs: { linza: 'Polarized Sport', ramka: 'Polimer Flex', himoya: 'UV400', vazn: '20g' },
+          colors: [
+            { name: 'Ko‘k / Kulrang', hex: '#2563EB' },
+            { name: 'Qora', hex: '#111216' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.sportActive
+        },
+        {
+          id: 'lv-23',
+          name: 'Summit Trail Sport',
+          category: 'Sport ko‘zoynaklari',
+          navGroup: 'sport',
+          price: 1120000,
+          oldPrice: null,
+          rating: 4.8,
+          badge: 'Tavsiya',
+          isBestSeller: false,
+          isNew: false,
+          shortDesc: 'Tog‘ va tabiat sayrlari uchun kontrastni oshiruvchi sport linzali model.',
+          fullDesc: 'Summit Trail Sport yorqin balandlik nurlarida ham manzarani aniq ajratib ko‘rsatishga yordam beradi.',
+          specs: { linza: 'High-Contrast UV400', ramka: 'TR90', himoya: 'UV400', vazn: '22g' },
+          colors: [
+            { name: 'Zaytun / Oltin', hex: '#65A30D' },
+            { name: 'Qora', hex: '#0A0A0C' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.sunglassesAmber
+        },
+        {
+          id: 'lv-24',
+          name: 'Sprint Aero Sport',
+          category: 'Sport ko‘zoynaklari',
+          navGroup: 'sport',
+          price: 950000,
+          oldPrice: 1100000,
+          rating: 4.7,
+          badge: 'Chegirma',
+          isBestSeller: false,
+          isNew: false,
+          shortDesc: 'Yengil sport ko‘zoynagi, yugurish va fitness mashg‘ulotlari uchun.',
+          fullDesc: 'Sprint Aero Sport terlaganda sirpanmaydigan qulay tayanchlarga ega.',
+          specs: { linza: 'UV400 Himoya', ramka: 'Flex Kompozit', himoya: 'UV400', vazn: '19g' },
+          colors: [
+            { name: 'Qora / Kulrang', hex: '#4B5563' },
+            { name: 'Oltin', hex: '#C8A45D' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.sunglassesPolarized
+        },
+
+        // 7. PREMIUM VA LUXURY KO'ZOYNAKLAR (4 ta)
+        {
+          id: 'lv-25',
+          name: 'Sovereign Gold Aviator',
+          category: 'Premium va Luxury ko‘zoynaklar',
+          navGroup: 'luxury',
+          price: 1650000,
+          oldPrice: 1950000,
+          rating: 5.0,
+          badge: 'Chegirma',
+          isBestSeller: true,
+          isNew: false,
+          shortDesc: 'Oltin qoplamali hashamatli aviator, kolleksiyamizning eng sara modeli.',
+          fullDesc: 'Sovereign Gold Aviator nafis oltin rangli ramka, yuqori aniqlikdagi linzalar va premium g‘ilof bilan taqdim etiladi.',
+          specs: { linza: 'HD Polarized UV400', ramka: 'Luxury Gold Titan', himoya: '100% UV400', vazn: '17g' },
+          colors: [
+            { name: 'Imperial Oltin', hex: '#C8A45D' },
+            { name: 'Qora / Oltin', hex: '#111216' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.luxuryGold
+        },
+        {
+          id: 'lv-26',
+          name: 'Imperia Royal Cat-Eye',
+          category: 'Premium va Luxury ko‘zoynaklar',
+          navGroup: 'luxury',
+          price: 1580000,
+          oldPrice: null,
+          rating: 4.9,
+          badge: 'Yangi',
+          isBestSeller: false,
+          isNew: true,
+          shortDesc: 'Hashamatli ayollar Cat-Eye modeli, nafis oltin bezak va chuqur linzalar bilan.',
+          fullDesc: 'Imperia Royal Cat-Eye yuqori estetik did va puxta ishlov berilgan detallari bilan ajralib turadi.',
+          specs: { linza: 'UV400 Premium', ramka: 'Luxury Atsetat + Oltin', himoya: 'UV400', vazn: '19g' },
+          colors: [
+            { name: 'Oltin / Qora', hex: '#C8A45D' },
+            { name: 'Zumrad / Oltin', hex: '#047857' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.womenSunglasses
+        },
+        {
+          id: 'lv-27',
+          name: 'Monarch Atelier Browline',
+          category: 'Premium va Luxury ko‘zoynaklar',
+          navGroup: 'luxury',
+          price: 1490000,
+          oldPrice: null,
+          rating: 4.9,
+          badge: 'Tavsiya',
+          isBestSeller: true,
+          isNew: false,
+          shortDesc: 'Tanlangan materiallardan tayyorlangan hashamatli browline modeli.',
+          fullDesc: 'Monarch Atelier Browline klassik uslubning yuqori darajadagi talqini hisoblanadi.',
+          specs: { linza: 'Aksil-refleks UV400', ramka: 'Atsetat + Oltin', himoya: 'UV400', vazn: '20g' },
+          colors: [
+            { name: 'Oltin', hex: '#C8A45D' },
+            { name: 'Qora', hex: '#0A0A0C' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.menStyle
+        },
+        {
+          id: 'lv-28',
+          name: 'Dynasty Gold Square',
+          category: 'Premium va Luxury ko‘zoynaklar',
+          navGroup: 'luxury',
+          price: 1720000,
+          oldPrice: 1980000,
+          rating: 5.0,
+          badge: 'Chegirma',
+          isBestSeller: false,
+          isNew: false,
+          shortDesc: 'Oltin aksentli kvadrat ko‘zoynak, o‘ziga xos va nafis ko‘rinish.',
+          fullDesc: 'Dynasty Gold Square mustahkamlik, tiniq optika va hashamatli ko‘rinishni birlashtiradi.',
+          specs: { linza: 'HD UV400', ramka: 'Luxury Titan + Oltin', himoya: 'UV400', vazn: '18g' },
+          colors: [
+            { name: 'Oltin', hex: '#C8A45D' },
+            { name: 'Grafit', hex: '#1F2937' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.aviatorGold
+        },
+
+        // 8. BOLALAR KO'ZOYNAKLARI (4 ta — oxirgi ikkitasi aksessuarlar filtrida ham qulay ko'rinishi mumkin)
+        {
+          id: 'lv-29',
+          name: 'Junior Pop Dumaloq Bolalar',
+          category: 'Bolalar ko‘zoynaklari',
+          navGroup: 'kids',
+          price: 540000,
+          oldPrice: 650000,
+          rating: 4.9,
+          badge: 'Chegirma',
+          isBestSeller: true,
+          isNew: false,
+          shortDesc: 'Bolalar uchun yumshoq burchakli, qulay va xavfsiz kundalik ko‘zoynak.',
+          fullDesc: 'Junior Pop bolalar yuziga mos o‘lchamda, yengil va egiluvchan materialdan ishlangan.',
+          specs: { linza: 'Zarbaga chidamli', ramka: 'Egiluvchan Xavfsiz', himoya: 'UV400', vazn: '14g' },
+          colors: [
+            { name: 'Oltin sariq', hex: '#EAB308' },
+            { name: 'Moviy', hex: '#0284C7' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.kidsGlasses
+        },
+        {
+          id: 'lv-30',
+          name: 'Sunny Kids Himoya',
+          category: 'Bolalar ko‘zoynaklari',
+          navGroup: 'kids',
+          price: 590000,
+          oldPrice: null,
+          rating: 4.8,
+          badge: 'Yangi',
+          isBestSeller: false,
+          isNew: true,
+          shortDesc: 'Bolalarni quyosh nurlaridan himoyalovchi yengil quyosh ko‘zoynagi.',
+          fullDesc: 'Sunny Kids sayr va dam olishda bolalar ko‘zini quyoshdan samarali himoya qiladi.',
+          specs: { linza: 'Bolalar UV400', ramka: 'Yumshoq Polimer', himoya: '100% UV400', vazn: '15g' },
+          colors: [
+            { name: 'Marjon', hex: '#F43F5E' },
+            { name: 'Oltin', hex: '#C8A45D' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.sunglassesAmber
+        },
+        {
+          id: 'lv-31',
+          name: 'Luxe G‘ilof va Mikrofibra To‘plami',
+          category: 'Bolalar ko‘zoynaklari',
+          navGroup: 'accessories',
+          price: 240000,
+          oldPrice: 290000,
+          rating: 4.9,
+          badge: 'Chegirma',
+          isBestSeller: false,
+          isNew: false,
+          shortDesc: 'Ko‘zoynak aksessuari: mustahkam qattiq g‘ilof va yumshoq mikrofibra mato.',
+          fullDesc: 'Ko‘zoynaklarni tirnalish va zarbalardan asrash uchun maxsus ichki qoplamali g‘ilof hamda linza tozalash matosi to‘plami.',
+          specs: { linza: 'Mikrofibra 18x18sm', ramka: 'Qattiq Sayohat G‘ilof', himoya: 'Zarbadan himoya', vazn: '95g' },
+          colors: [
+            { name: 'Qora / Oltin', hex: '#C8A45D' },
+            { name: 'To‘q kulrang', hex: '#374151' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.caseAccessory
+        },
+        {
+          id: 'lv-32',
+          name: 'Oltin Zanjir va Optik Salfetka',
+          category: 'Bolalar ko‘zoynaklari',
+          navGroup: 'accessories',
+          price: 195000,
+          oldPrice: null,
+          rating: 4.8,
+          badge: 'Yangi',
+          isBestSeller: false,
+          isNew: true,
+          shortDesc: 'Ko‘zoynak aksessuari: nafis zanjir ushlagich va linza parvarish vositasi.',
+          fullDesc: 'Ko‘zoynakni qulay olib yurish uchun yengil zanjir va linzalarni iz qoldirmay artish uchun maxsus salfetka.',
+          specs: { linza: 'Iz qoldirmas mato', ramka: 'Nafis Zanjir', himoya: 'Kundalik parvarish', vazn: '28g' },
+          colors: [
+            { name: 'Oltin', hex: '#C8A45D' },
+            { name: 'Kumush', hex: '#94A3B8' }
+          ],
+          image: REAL_EYEWEAR_PHOTOS.clothAccessory
+        }
+      ];
+
+      // 8 ta asosiy kategoriya ro'yxati
+      const MAIN_CATEGORIES = [
+        'Barchasi',
+        'Ko‘rish uchun ko‘zoynaklar',
+        'Quyoshdan himoyalovchi ko‘zoynaklar',
+        'Erkaklar ko‘zoynaklari',
+        'Ayollar ko‘zoynaklari',
+        'Unisex ko‘zoynaklar',
+        'Sport ko‘zoynaklari',
+        'Premium va Luxury ko‘zoynaklar',
+        'Bolalar ko‘zoynaklari',
+        'Aksessuarlar',
+        'Sevimlilar'
+      ];
+
+      /* =====================================================================
+         C. HOLAT (STATE) VA localStorage YORDAMCHI FUNKSIYALARI
+         ===================================================================== */
+      const STORAGE_KEYS = {
+        CART: 'luxe_vision_cart_v1',
+        WISHLIST: 'luxe_vision_wishlist_v1',
+        THEME: 'luxe_vision_theme_v1'
+      };
+
+      function safeReadStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          console.warn('localStorage o‘qishda xatolik:', err);
+          return fallback;
+        }
+      }
+
+      function safeWriteStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          console.warn('localStorage yozishda xatolik:', err);
+        }
+      }
+
+      const state = {
+        cart: safeReadStorage(STORAGE_KEYS.CART, []),
+        wishlist: safeReadStorage(STORAGE_KEYS.WISHLIST, []),
+        theme: safeReadStorage(STORAGE_KEYS.THEME, 'light'),
+        selectedCategory: 'Barchasi',
+        searchQuery: '',
+        sortBy: 'featured',
+        discountOnly: false,
+        curatedTab: 'bestseller',
+        activeDetailProduct: null,
+        activeDetailColor: '',
+        activeDetailQty: 1
+      };
+
+      // Narxni chiroyli formatlash: 1 250 000 so‘m
+      function formatUZS(amount) {
+        const num = Number(amount) || 0;
+        const formatted = Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        return `${formatted} so‘m`;
+      }
+
+      // Chegirma foizini hisoblash
+      function getDiscountPercent(price, oldPrice) {
+        if (!oldPrice || oldPrice <= price) return 0;
+        return Math.round(((oldPrice - price) / oldPrice) * 100);
+      }
+
+      // Toast bildirishnoma chiqarish
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        toast.className = `toast-enter pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-medium ${
+          type === 'error'
+            ? 'bg-red-950 text-red-100 border-red-500/40'
+            : 'bg-obsidian-950 dark:bg-obsidian-900 text-white border-gold-500/50'
+        }`;
+
+        toast.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-red-400' : 'bg-gold-400'}"></span>
+            <span>${escapeHTML(message)}</span>
+          </div>
+        `;
+
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(10px)';
+          toast.style.transition = 'all 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 2800);
+      }
+
+      // XSS oldini olish uchun HTML escape
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      /* =====================================================================
+         D. KUN / TUN REJIMI (DARK / LIGHT MODE)
+         ===================================================================== */
+      function applyTheme(theme) {
+        state.theme = theme === 'dark' ? 'dark' : 'light';
+        const htmlEl = document.documentElement;
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        if (state.theme === 'dark') {
+          htmlEl.classList.add('dark');
+          if (sunIcon) sunIcon.classList.remove('hidden');
+          if (moonIcon) moonIcon.classList.add('hidden');
+        } else {
+          htmlEl.classList.remove('dark');
+          if (sunIcon) sunIcon.classList.add('hidden');
+          if (moonIcon) moonIcon.classList.remove('hidden');
+        }
+
+        safeWriteStorage(STORAGE_KEYS.THEME, state.theme);
+      }
+
+      function toggleTheme() {
+        const nextTheme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        showToast(nextTheme === 'dark' ? 'Tun rejimi yoqildi' : 'Kun rejimi yoqildi');
+      }
+
+      /* =====================================================================
+         E. SAVATCHA (CART) VA SEVIMLILAR (WISHLIST) MANTIQI
+         ===================================================================== */
+      function saveCart() {
+        safeWriteStorage(STORAGE_KEYS.CART, state.cart);
+        renderCartUI();
+      }
+
+      function saveWishlist() {
+        safeWriteStorage(STORAGE_KEYS.WISHLIST, state.wishlist);
+        renderCuratedSection();
+        renderCatalogGrid();
+      }
+
+      function addToCart(productId, qty = 1, selectedColor = null) {
+        const product = PRODUCTS.find((p) => p.id === productId);
+        if (!product) return;
+
+        const colorName = selectedColor || (product.colors && product.colors[0] ? product.colors[0].name : 'Standart');
+        const existingIndex = state.cart.findIndex(
+          (item) => item.id === product.id && item.color === colorName
+        );
+
+        if (existingIndex > -1) {
+          state.cart[existingIndex].qty += qty;
+        } else {
+          state.cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            color: colorName,
+            qty: qty
+          });
+        }
+
+        saveCart();
+        showToast(`“${product.name}” savatchaga qo‘shildi`);
+      }
+
+      function updateCartItemQty(index, delta) {
+        if (!state.cart[index]) return;
+        const nextQty = state.cart[index].qty + delta;
+        if (nextQty <= 0) {
+          removeCartItem(index);
+        } else {
+          state.cart[index].qty = nextQty;
+          saveCart();
+        }
+      }
+
+      function removeCartItem(index) {
+        if (!state.cart[index]) return;
+        const removedName = state.cart[index].name;
+        state.cart.splice(index, 1);
+        saveCart();
+        showToast(`“${removedName}” savatchadan o‘chirildi`);
+      }
+
+      function clearCart() {
+        state.cart = [];
+        saveCart();
+        showToast('Savatcha tozalandi');
+      }
+
+      function getCartTotalCount() {
+        return state.cart.reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+      }
+
+      function getCartSubtotal() {
+        return state.cart.reduce((sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 0), 0);
+      }
+
+      function toggleWishlist(productId) {
+        const product = PRODUCTS.find((p) => p.id === productId);
+        if (!product) return;
+
+        const idx = state.wishlist.indexOf(productId);
+        if (idx > -1) {
+          state.wishlist.splice(idx, 1);
+          showToast(`“${product.name}” sevimlilardan olib tashlandi`);
+        } else {
+          state.wishlist.push(productId);
+          showToast(`“${product.name}” sevimlilarga qo‘shildi`);
+        }
+
+        saveWishlist();
+        if (state.activeDetailProduct && state.activeDetailProduct.id === productId) {
+          updateDetailWishlistButton(productId);
+        }
+      }
+
+      function renderCartUI() {
+        const totalCount = getCartTotalCount();
+        const subtotal = getCartSubtotal();
+
+        const badge = document.getElementById('cartBadgeCount');
+        const drawerBadge = document.getElementById('cartDrawerCountBadge');
+        const itemsContainer = document.getElementById('cartItemsContainer');
+        const emptyState = document.getElementById('cartEmptyState');
+        const footerSummary = document.getElementById('cartFooterSummary');
+        const subtotalEl = document.getElementById('cartSubtotalAmount');
+
+        if (badge) badge.textContent = totalCount;
+        if (drawerBadge) drawerBadge.textContent = `${totalCount} ta`;
+        if (subtotalEl) subtotalEl.textContent = formatUZS(subtotal);
+
+        if (!itemsContainer) return;
+
+        if (state.cart.length === 0) {
+          itemsContainer.innerHTML = '';
+          itemsContainer.classList.add('hidden');
+          if (emptyState) emptyState.classList.remove('hidden');
+          if (footerSummary) footerSummary.classList.add('hidden');
+          return;
+        }
+
+        itemsContainer.classList.remove('hidden');
+        if (emptyState) emptyState.classList.add('hidden');
+        if (footerSummary) footerSummary.classList.remove('hidden');
+
+        itemsContainer.innerHTML = state.cart.map((item, idx) => `
+          <div class="flex gap-3.5 p-3.5 rounded-2xl bg-gray-50 dark:bg-obsidian-900 border border-gray-200/80 dark:border-obsidian-850 items-center">
+            <img src="${escapeHTML(item.image)}"
+                 onerror="this.onerror=null;this.src='${FALLBACK_EYEWEAR_IMAGE}';"
+                 alt="${escapeHTML(item.name)}"
+                 class="w-16 h-16 rounded-xl object-contain bg-white dark:bg-obsidian-950 p-1.5 border border-gray-200 dark:border-obsidian-800 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-semibold text-sm text-obsidian-950 dark:text-white truncate">${escapeHTML(item.name)}</h4>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Rang: ${escapeHTML(item.color)}</p>
+              <div class="text-xs sm:text-sm font-bold text-gold-600 dark:text-gold-400 mt-1">
+                ${formatUZS(item.price * item.qty)}
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-2">
+              <button type="button" data-cart-remove="${idx}" aria-label="Mahsulotni o‘chirish"
+                      class="text-xs text-gray-400 hover:text-red-500 transition-colors">
+                O‘chirish
+              </button>
+              <div class="inline-flex items-center rounded-lg border border-gray-300 dark:border-obsidian-700 bg-white dark:bg-obsidian-950">
+                <button type="button" data-cart-dec="${idx}" class="px-2 py-1 text-xs font-bold hover:text-gold-500">−</button>
+                <span class="px-2 py-1 text-xs font-semibold">${item.qty}</span>
+                <button type="button" data-cart-inc="${idx}" class="px-2 py-1 text-xs font-bold hover:text-gold-500">+</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      /* =====================================================================
+         F. SAVATCHA DRAWER OCHISH / YOPISH
+         ===================================================================== */
+      function openCartDrawer() {
+        const overlay = document.getElementById('cartDrawerOverlay');
+        const panel = document.getElementById('cartDrawerPanel');
+        if (!overlay || !panel) return;
+
+        renderCartUI();
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          panel.classList.remove('translate-x-full');
+        });
+      }
+
+      function closeCartDrawer() {
+        const overlay = document.getElementById('cartDrawerOverlay');
+        const panel = document.getElementById('cartDrawerPanel');
+        if (!overlay || !panel) return;
+
+        panel.classList.add('translate-x-full');
+        setTimeout(() => {
+          overlay.classList.add('hidden');
+        }, 280);
+      }
+
+      /* =====================================================================
+         G. MAHSULOT KARTASI GENERATORI (BIR XIL BALANDLIK VA TARTIB)
+         ===================================================================== */
+      function createProductCardHTML(product) {
+        const isWished = state.wishlist.includes(product.id);
+        const discountPct = getDiscountPercent(product.price, product.oldPrice);
+
+        return `
+          <article class="product-card rounded-2xl p-4 flex flex-col justify-between h-full">
+            <!-- Yuqori qism: Badge, Sevimlilar tugmasi va Rasm -->
+            <div>
+              <div class="relative rounded-xl bg-gray-100/90 dark:bg-obsidian-950/80 p-4 mb-4 flex items-center justify-center h-44 overflow-hidden">
+                <!-- Badge -->
+                <div class="absolute top-2.5 left-2.5 z-10 flex items-center gap-1.5">
+                  ${discountPct > 0
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold-500 text-obsidian-950">-${discountPct}%</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/90 dark:bg-obsidian-850 text-obsidian-950 dark:text-gray-200 border border-gray-200/70 dark:border-obsidian-700">${escapeHTML(product.badge)}</span>`
+                  }
+                </div>
+
+                <!-- Sevimlilarga qo'shish tugmasi -->
+                <button type="button" data-wishlist-id="${escapeHTML(product.id)}"
+                        aria-label="Sevimlilarga qo‘shish"
+                        class="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all ${
+                          isWished
+                            ? 'bg-gold-500 text-obsidian-950 shadow-sm'
+                            : 'bg-white/90 dark:bg-obsidian-850 text-gray-500 dark:text-gray-300 hover:text-gold-600'
+                        }">
+                  <svg class="w-4 h-4" fill="${isWished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+
+                <!-- Mahsulot rasmi -->
+                <img src="${escapeHTML(product.image)}"
+                     onerror="this.onerror=null;this.src='${FALLBACK_EYEWEAR_IMAGE}';"
+                     alt="${escapeHTML(product.name)}"
+                     data-detail-id="${escapeHTML(product.id)}"
+                     class="product-img w-full h-32 object-contain cursor-pointer" />
+              </div>
+
+              <!-- Kategoriya va Reyting -->
+              <div class="flex items-center justify-between gap-2 text-[11px] text-gray-500 dark:text-gray-400 mb-1.5">
+                <span class="truncate font-medium text-gold-700 dark:text-gold-400">${escapeHTML(product.category)}</span>
+                <span class="font-bold text-amber-500 shrink-0">${product.rating.toFixed(1)} ★</span>
+              </div>
+
+              <!-- Mahsulot nomi -->
+              <h3 data-detail-id="${escapeHTML(product.id)}"
+                  class="font-serif text-base sm:text-lg font-bold text-obsidian-950 dark:text-white hover:text-gold-600 dark:hover:text-gold-400 cursor-pointer transition-colors line-clamp-1">
+                ${escapeHTML(product.name)}
+              </h3>
+
+              <!-- Qisqacha tavsif -->
+              <p class="text-xs text-gray-600 dark:text-gray-400 mt-1.5 line-clamp-2 leading-relaxed min-h-[2.4rem]">
+                ${escapeHTML(product.shortDesc)}
+              </p>
+            </div>
+
+            <!-- Pastki qism: Narx va Tugmalar -->
+            <div class="pt-4 mt-4 border-t border-gray-100 dark:border-obsidian-850 space-y-3">
+              <div class="flex items-baseline gap-2">
+                <span class="text-base sm:text-lg font-bold text-obsidian-950 dark:text-white">
+                  ${formatUZS(product.price)}
+                </span>
+                ${product.oldPrice
+                  ? `<span class="text-xs line-through text-gray-400">${formatUZS(product.oldPrice)}</span>`
+                  : ''
+                }
+              </div>
+
+              <!-- Savatchaga qo'shish + Sotib olish -->
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-add-cart-id="${escapeHTML(product.id)}"
+                        class="py-2 px-3 rounded-xl text-xs font-semibold bg-obsidian-950 dark:bg-obsidian-850 hover:bg-obsidian-850 dark:hover:bg-obsidian-700 text-white border border-transparent dark:border-obsidian-700 transition-colors">
+                  Savatchaga qo‘shish
+                </button>
+                <button type="button" data-buy-now-id="${escapeHTML(product.id)}"
+                        class="btn-gold py-2 px-3 rounded-xl text-xs">
+                  Sotib olish
+                </button>
+              </div>
+
+              <!-- Batafsil ko'rish -->
+              <button type="button" data-detail-id="${escapeHTML(product.id)}"
+                      class="w-full py-2 px-3 rounded-xl text-xs font-medium border border-gray-200 dark:border-obsidian-800 text-gray-700 dark:text-gray-300 hover:border-gold-500 hover:text-gold-600 dark:hover:text-gold-400 transition-colors">
+                Batafsil ko‘rish
+              </button>
+            </div>
+          </article>
+        `;
+      }
+
+      /* =====================================================================
+         H. SARALANGAN BO'LIM VA ASOSIY KATALOGNI RENDER QILISH
+         ===================================================================== */
+      function renderCuratedSection() {
+        const grid = document.getElementById('curatedGrid');
+        if (!grid) return;
+
+        let list = [];
+        if (state.curatedTab === 'new') {
+          list = PRODUCTS.filter((p) => p.isNew);
+        } else if (state.curatedTab === 'discount') {
+          list = PRODUCTS.filter((p) => p.oldPrice && p.oldPrice > p.price);
+        } else {
+          list = PRODUCTS.filter((p) => p.isBestSeller);
+        }
+
+        const slice = list.slice(0, 4);
+        grid.innerHTML = slice.map(createProductCardHTML).join('');
+      }
+
+      function renderCategoryPills() {
+        const bar = document.getElementById('categoryFilterBar');
+        if (!bar) return;
+
+        bar.innerHTML = MAIN_CATEGORIES.map((cat) => {
+          const isActive = state.selectedCategory === cat;
+          return `
+            <button type="button" data-category-pill="${escapeHTML(cat)}"
+                    class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+                      isActive
+                        ? 'bg-obsidian-950 dark:bg-gold-500 text-white dark:text-obsidian-950 shadow-xs'
+                        : 'bg-gray-100 dark:bg-obsidian-950 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-obsidian-850'
+                    }">
+              ${escapeHTML(cat)}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function getFilteredAndSortedProducts() {
+        const q = state.searchQuery.trim().toLowerCase();
+
+        let filtered = PRODUCTS.filter((product) => {
+          // Kategoriya filtri
+          if (state.selectedCategory === 'Sevimlilar') {
+            if (!state.wishlist.includes(product.id)) return false;
+          } else if (state.selectedCategory === 'Aksessuarlar') {
+            const isAccessory = product.navGroup === 'accessories' || /g‘ilof|zanjir|aksessuar/i.test(product.name + ' ' + product.shortDesc);
+            if (!isAccessory) return false;
+          } else if (state.selectedCategory !== 'Barchasi') {
+            if (product.category !== state.selectedCategory) return false;
+          }
+
+          // Chegirma filtri
+          if (state.discountOnly) {
+            if (!product.oldPrice || product.oldPrice <= product.price) return false;
+          }
+
+          // Qidiruv so'zi filtri
+          if (q) {
+            const haystack = `${product.name} ${product.category} ${product.shortDesc} ${product.fullDesc}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+
+          return true;
+        });
+
+        // Saralash
+        if (state.sortBy === 'price-asc') {
+          filtered.sort((a, b) => a.price - b.price);
+        } else if (state.sortBy === 'price-desc') {
+          filtered.sort((a, b) => b.price - a.price);
+        } else if (state.sortBy === 'rating-desc') {
+          filtered.sort((a, b) => b.rating - a.rating);
+        }
+
+        return filtered;
+      }
+
+      function renderCatalogGrid() {
+        const grid = document.getElementById('productsGrid');
+        const emptyState = document.getElementById('emptyCatalogState');
+        const countEl = document.getElementById('catalogResultCount');
+        const headingEl = document.getElementById('catalogHeading');
+
+        if (!grid) return;
+
+        renderCategoryPills();
+
+        if (headingEl) {
+          headingEl.textContent = state.selectedCategory === 'Barchasi'
+            ? 'Barcha Ko‘zoynaklar'
+            : state.selectedCategory;
+        }
+
+        const results = getFilteredAndSortedProducts();
+
+        if (countEl) {
+          countEl.textContent = `${results.length} ta mahsulot ko‘rsatilmoqda`;
+        }
+
+        if (results.length === 0) {
+          grid.innerHTML = '';
+          grid.classList.add('hidden');
+          if (emptyState) emptyState.classList.remove('hidden');
+          return;
+        }
+
+        grid.classList.remove('hidden');
+        if (emptyState) emptyState.classList.add('hidden');
+        grid.innerHTML = results.map(createProductCardHTML).join('');
+      }
+
+      function setCategoryAndScroll(categoryName, shouldScroll = true) {
+        state.selectedCategory = categoryName || 'Barchasi';
+        renderCatalogGrid();
+
+        if (shouldScroll) {
+          const section = document.getElementById('katalog-bolimi');
+          if (section) {
+            const yOffset = -84;
+            const y = section.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+          }
+        }
+      }
+
+      function resetAllFilters() {
+        state.selectedCategory = 'Barchasi';
+        state.searchQuery = '';
+        state.sortBy = 'featured';
+        state.discountOnly = false;
+
+        const catSearch = document.getElementById('catalogSearchInput');
+        const quickSearch = document.getElementById('quickSearchInput');
+        const sortSelect = document.getElementById('catalogSortSelect');
+        const discountBtn = document.getElementById('discountOnlyBtn');
+
+        if (catSearch) catSearch.value = '';
+        if (quickSearch) quickSearch.value = '';
+        if (sortSelect) sortSelect.value = 'featured';
+        if (discountBtn) {
+          discountBtn.setAttribute('aria-pressed', 'false');
+          discountBtn.classList.remove('border-gold-500', 'bg-gold-500/15', 'text-gold-700', 'dark:text-gold-300');
+        }
+
+        renderCatalogGrid();
+        showToast('Filtrlar tozalandi');
+      }
+
+      /* =====================================================================
+         I. MAHSULOT BATAFSIL KO'RISH MODALI MANTIQI
+         ===================================================================== */
+      function openProductDetailModal(productId) {
+        const product = PRODUCTS.find((p) => p.id === productId);
+        if (!product) return;
+
+        state.activeDetailProduct = product;
+        state.activeDetailColor = product.colors && product.colors[0] ? product.colors[0].name : 'Standart';
+        state.activeDetailQty = 1;
+
+        const modal = document.getElementById('productDetailModal');
+        const imgEl = document.getElementById('detailProductImg');
+        const titleEl = document.getElementById('detailModalTitle');
+        const catEl = document.getElementById('detailCategoryBadge');
+        const ratingEl = document.getElementById('detailRatingBadge');
+        const priceEl = document.getElementById('detailCurrentPrice');
+        const oldPriceEl = document.getElementById('detailOldPrice');
+        const discBadge = document.getElementById('detailDiscountBadge');
+        const descEl = document.getElementById('detailDescription');
+        const specsGrid = document.getElementById('detailSpecsGrid');
+        const swatchesEl = document.getElementById('detailColorSwatches');
+        const colorNameEl = document.getElementById('detailSelectedColorName');
+        const qtyValEl = document.getElementById('detailQtyValue');
+
+        if (imgEl) {
+          imgEl.src = product.image;
+          imgEl.onerror = function () {
+            this.onerror = null;
+            this.src = FALLBACK_EYEWEAR_IMAGE;
+          };
+          imgEl.alt = product.name;
+        }
+        if (titleEl) titleEl.textContent = product.name;
+        if (catEl) catEl.textContent = product.category;
+        if (ratingEl) ratingEl.textContent = `${product.rating.toFixed(1)} ★`;
+        if (priceEl) priceEl.textContent = formatUZS(product.price);
+
+        const pct = getDiscountPercent(product.price, product.oldPrice);
+        if (oldPriceEl) {
+          if (pct > 0) {
+            oldPriceEl.textContent = formatUZS(product.oldPrice);
+            oldPriceEl.classList.remove('hidden');
+          } else {
+            oldPriceEl.classList.add('hidden');
+          }
+        }
+        if (discBadge) {
+          if (pct > 0) {
+            discBadge.textContent = `-${pct}%`;
+            discBadge.classList.remove('hidden');
+          } else {
+            discBadge.classList.add('hidden');
+          }
+        }
+
+        if (descEl) descEl.textContent = product.fullDesc;
+        if (qtyValEl) qtyValEl.textContent = '1';
+        if (colorNameEl) colorNameEl.textContent = state.activeDetailColor;
+
+        if (specsGrid && product.specs) {
+          specsGrid.innerHTML = `
+            <div class="p-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-gray-200 dark:border-obsidian-800">
+              <div class="text-[10px] uppercase text-gray-400">Linza</div>
+              <div class="font-semibold mt-0.5">${escapeHTML(product.specs.linza)}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-gray-200 dark:border-obsidian-800">
+              <div class="text-[10px] uppercase text-gray-400">Ramka</div>
+              <div class="font-semibold mt-0.5">${escapeHTML(product.specs.ramka)}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-gray-200 dark:border-obsidian-800">
+              <div class="text-[10px] uppercase text-gray-400">Himoya</div>
+              <div class="font-semibold mt-0.5">${escapeHTML(product.specs.himoya)}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white dark:bg-obsidian-900 border border-gray-200 dark:border-obsidian-800">
+              <div class="text-[10px] uppercase text-gray-400">Vazni</div>
+              <div class="font-semibold mt-0.5">${escapeHTML(product.specs.vazn)}</div>
+            </div>
+          `;
+        }
+
+        if (swatchesEl && product.colors) {
+          swatchesEl.innerHTML = product.colors.map((c, idx) => {
+            const active = idx === 0;
+            return `
+              <button type="button" data-color-swatch="${escapeHTML(c.name)}"
+                      class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+                        active
+                          ? 'border-gold-500 bg-gold-500/15 text-obsidian-950 dark:text-white'
+                          : 'border-gray-200 dark:border-obsidian-700 text-gray-600 dark:text-gray-300'
+                      }">
+                <span class="w-3.5 h-3.5 rounded-full border border-black/20" style="background:${escapeHTML(c.hex)}"></span>
+                <span>${escapeHTML(c.name)}</span>
+              </button>
+            `;
+          }).join('');
+        }
+
+        updateDetailWishlistButton(product.id);
+
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function updateDetailWishlistButton(productId) {
+        const btn = document.getElementById('detailWishlistBtn');
+        if (!btn) return;
+        const wished = state.wishlist.includes(productId);
+        if (wished) {
+          btn.classList.add('bg-gold-500', 'text-obsidian-950', 'border-gold-500');
+        } else {
+          btn.classList.remove('bg-gold-500', 'text-obsidian-950', 'border-gold-500');
+        }
+      }
+
+      function closeProductDetailModal() {
+        const modal = document.getElementById('productDetailModal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        state.activeDetailProduct = null;
+      }
+
+      /* =====================================================================
+         J. BUYURTMA RASMIYLASHTIRISH (CHECKOUT) MODALI MANTIQI
+         ===================================================================== */
+      function openCheckoutModal(directProductId = null) {
+        if (directProductId) {
+          addToCart(directProductId, 1);
+        }
+
+        if (state.cart.length === 0) {
+          showToast('Buyurtma berish uchun avval savatchaga mahsulot qo‘shing', 'error');
+          openCartDrawer();
+          return;
+        }
+
+        closeCartDrawer();
+
+        const modal = document.getElementById('checkoutModal');
+        const form = document.getElementById('checkoutForm');
+        const successView = document.getElementById('orderSuccessView');
+        const itemsList = document.getElementById('checkoutItemsList');
+        const totalEl = document.getElementById('checkoutTotalAmount');
+
+        if (form) form.classList.remove('hidden');
+        if (successView) successView.classList.add('hidden');
+
+        // Xato xabarlarini tozalash
+        ['customerNameError', 'customerPhoneError', 'customerAddressError'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+
+        if (itemsList) {
+          itemsList.innerHTML = state.cart.map((item) => `
+            <div class="flex items-center justify-between gap-2">
+              <span class="truncate">${escapeHTML(item.name)} (${escapeHTML(item.color)}) × ${item.qty}</span>
+              <span class="font-semibold shrink-0">${formatUZS(item.price * item.qty)}</span>
+            </div>
+          `).join('');
+        }
+
+        if (totalEl) {
+          totalEl.textContent = formatUZS(getCartSubtotal());
+        }
+
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function closeCheckoutModal() {
+        const modal = document.getElementById('checkoutModal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      /* =====================================================================
+         K. BARCHA HODISA TINGLOVCHILARI (EVENT LISTENERS)
+         ===================================================================== */
+      function bindEvents() {
+        // 1. Logo bosilganda Bosh sahifaga qaytish
+        const brandLogo = document.getElementById('brandLogo');
+        if (brandLogo) {
+          brandLogo.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        // 2. Desktop va Footer menyu havolalari
+        document.querySelectorAll('[data-nav-filter]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const cat = link.getAttribute('data-nav-filter') || 'Barchasi';
+            setCategoryAndScroll(cat, true);
+          });
+        });
+
+        document.querySelectorAll('[data-nav-target]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            const target = link.getAttribute('data-nav-target');
+            if (target === 'home') {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (target === 'about') {
+              e.preventDefault();
+              const el = document.getElementById('biz-haqimizda');
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            } else if (target === 'contact') {
+              e.preventDefault();
+              const el = document.getElementById('aloqa-bolimi');
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+        });
+
+        // 3. Mobil Hamburger menyu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+        const openIcon = document.getElementById('hamburgerOpenIcon');
+        const closeIcon = document.getElementById('hamburgerCloseIcon');
+
+        function setMobileMenu(open) {
+          if (!mobileNavDrawer || !mobileMenuBtn) return;
+          mobileMenuBtn.setAttribute('aria-expanded', String(open));
+          if (open) {
+            mobileNavDrawer.classList.remove('hidden');
+            if (openIcon) openIcon.classList.add('hidden');
+            if (closeIcon) closeIcon.classList.remove('hidden');
+          } else {
+            mobileNavDrawer.classList.add('hidden');
+            if (openIcon) openIcon.classList.remove('hidden');
+            if (closeIcon) closeIcon.classList.add('hidden');
+          }
+        }
+
+        if (mobileMenuBtn) {
+          mobileMenuBtn.addEventListener('click', () => {
+            const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+            setMobileMenu(!isExpanded);
+          });
+        }
+
+        document.querySelectorAll('[data-mobile-filter]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            const cat = el.getAttribute('data-mobile-filter') || 'Barchasi';
+            setMobileMenu(false);
+            setCategoryAndScroll(cat, true);
+          });
+        });
+
+        document.querySelectorAll('[data-mobile-nav]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            const target = el.getAttribute('data-mobile-nav');
+            setMobileMenu(false);
+            if (target === 'home') {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (target === 'about') {
+              e.preventDefault();
+              const sec = document.getElementById('biz-haqimizda');
+              if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+            } else if (target === 'contact') {
+              e.preventDefault();
+              const sec = document.getElementById('aloqa-bolimi');
+              if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+        });
+
+        // 4. Kun / Tun rejimi tugmalari
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const footerThemeBtn = document.getElementById('footerThemeBtn');
+        if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
+        if (footerThemeBtn) footerThemeBtn.addEventListener('click', toggleTheme);
+
+        // 5. Navbar qidiruv paneli
+        const navbarSearchBtn = document.getElementById('navbarSearchBtn');
+        const navbarSearchBar = document.getElementById('navbarSearchBar');
+        const closeSearchBarBtn = document.getElementById('closeSearchBarBtn');
+        const quickSearchInput = document.getElementById('quickSearchInput');
+        const catalogSearchInput = document.getElementById('catalogSearchInput');
+        const clearQuickSearchBtn = document.getElementById('clearQuickSearchBtn');
+
+        if (navbarSearchBtn && navbarSearchBar) {
+          navbarSearchBtn.addEventListener('click', () => {
+            navbarSearchBar.classList.toggle('hidden');
+            if (!navbarSearchBar.classList.contains('hidden') && quickSearchInput) {
+              quickSearchInput.focus();
+            }
+          });
+        }
+
+        if (closeSearchBarBtn && navbarSearchBar) {
+          closeSearchBarBtn.addEventListener('click', () => {
+            navbarSearchBar.classList.add('hidden');
+          });
+        }
+
+        function syncSearch(val) {
+          state.searchQuery = val;
+          if (quickSearchInput && quickSearchInput.value !== val) quickSearchInput.value = val;
+          if (catalogSearchInput && catalogSearchInput.value !== val) catalogSearchInput.value = val;
+          if (clearQuickSearchBtn) {
+            clearQuickSearchBtn.classList.toggle('hidden', !val.trim());
+          }
+          renderCatalogGrid();
+        }
+
+        if (quickSearchInput) {
+          quickSearchInput.addEventListener('input', (e) => {
+            syncSearch(e.target.value);
+          });
+        }
+
+        if (catalogSearchInput) {
+          catalogSearchInput.addEventListener('input', (e) => {
+            syncSearch(e.target.value);
+          });
+        }
+
+        if (clearQuickSearchBtn) {
+          clearQuickSearchBtn.addEventListener('click', () => {
+            syncSearch('');
+            if (quickSearchInput) quickSearchInput.focus();
+          });
+        }
+
+        // 6. Hero tugmalari
+        const heroCollectionBtn = document.getElementById('heroCollectionBtn');
+        const heroShopNowBtn = document.getElementById('heroShopNowBtn');
+        const heroFeaturedQuickViewBtn = document.getElementById('heroFeaturedQuickViewBtn');
+
+        if (heroCollectionBtn) {
+          heroCollectionBtn.addEventListener('click', () => setCategoryAndScroll('Barchasi', true));
+        }
+        if (heroShopNowBtn) {
+          heroShopNowBtn.addEventListener('click', () => setCategoryAndScroll('Premium va Luxury ko‘zoynaklar', true));
+        }
+        if (heroFeaturedQuickViewBtn) {
+          heroFeaturedQuickViewBtn.addEventListener('click', () => openProductDetailModal('lv-25'));
+        }
+
+        // 7. Saralangan yo'nalishlar tugmalari
+        document.querySelectorAll('.curated-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tab = btn.getAttribute('data-curated');
+            state.curatedTab = tab;
+
+            document.querySelectorAll('.curated-pill').forEach((b) => {
+              b.className = 'curated-pill px-4 py-2 rounded-xl text-xs font-semibold border border-gray-200 dark:border-obsidian-850 bg-gray-50 dark:bg-obsidian-900 text-gray-700 dark:text-gray-200 hover:border-gold-500 transition-all';
+            });
+            btn.className = 'curated-pill px-4 py-2 rounded-xl text-xs font-semibold border border-gold-500 bg-gold-500 text-obsidian-950 transition-all';
+
+            renderCuratedSection();
+          });
+        });
+
+        // 8. Saralash va Chegirma filtri
+        const catalogSortSelect = document.getElementById('catalogSortSelect');
+        if (catalogSortSelect) {
+          catalogSortSelect.addEventListener('change', (e) => {
+            state.sortBy = e.target.value;
+            renderCatalogGrid();
+          });
+        }
+
+        const discountOnlyBtn = document.getElementById('discountOnlyBtn');
+        if (discountOnlyBtn) {
+          discountOnlyBtn.addEventListener('click', () => {
+            state.discountOnly = !state.discountOnly;
+            discountOnlyBtn.setAttribute('aria-pressed', String(state.discountOnly));
+            if (state.discountOnly) {
+              discountOnlyBtn.classList.add('border-gold-500', 'bg-gold-500/15', 'text-gold-700', 'dark:text-gold-300');
+            } else {
+              discountOnlyBtn.classList.remove('border-gold-500', 'bg-gold-500/15', 'text-gold-700', 'dark:text-gold-300');
+            }
+            renderCatalogGrid();
+          });
+        }
+
+        const resetAllFiltersBtn = document.getElementById('resetAllFiltersBtn');
+        if (resetAllFiltersBtn) {
+          resetAllFiltersBtn.addEventListener('click', resetAllFilters);
+        }
+
+        // Kategoriya tugmalari (event delegation)
+        const categoryFilterBar = document.getElementById('categoryFilterBar');
+        if (categoryFilterBar) {
+          categoryFilterBar.addEventListener('click', (e) => {
+            const pill = e.target.closest('[data-category-pill]');
+            if (!pill) return;
+            state.selectedCategory = pill.getAttribute('data-category-pill') || 'Barchasi';
+            renderCatalogGrid();
+          });
+        }
+
+        // Mahsulot kartalari tugmalari (Katalog va Saralangan bo'limda)
+        function handleGridClick(e) {
+          const addCartBtn = e.target.closest('[data-add-cart-id]');
+          if (addCartBtn) {
+            addToCart(addCartBtn.getAttribute('data-add-cart-id'), 1);
+            return;
+          }
+
+          const buyNowBtn = e.target.closest('[data-buy-now-id]');
+          if (buyNowBtn) {
+            openCheckoutModal(buyNowBtn.getAttribute('data-buy-now-id'));
+            return;
+          }
+
+          const wishBtn = e.target.closest('[data-wishlist-id]');
+          if (wishBtn) {
+            toggleWishlist(wishBtn.getAttribute('data-wishlist-id'));
+            return;
+          }
+
+          const detailTrigger = e.target.closest('[data-detail-id]');
+          if (detailTrigger) {
+            openProductDetailModal(detailTrigger.getAttribute('data-detail-id'));
+          }
+        }
+
+        const productsGrid = document.getElementById('productsGrid');
+        const curatedGrid = document.getElementById('curatedGrid');
+        if (productsGrid) productsGrid.addEventListener('click', handleGridClick);
+        if (curatedGrid) curatedGrid.addEventListener('click', handleGridClick);
+
+        // 9. Savatcha Drawer tugmalari
+        const openCartBtn = document.getElementById('openCartBtn');
+        const closeCartBtn = document.getElementById('closeCartBtn');
+        const cartDrawerOverlay = document.getElementById('cartDrawerOverlay');
+        const cartBrowseCatalogBtn = document.getElementById('cartBrowseCatalogBtn');
+        const clearCartBtn = document.getElementById('clearCartBtn');
+        const proceedCheckoutBtn = document.getElementById('proceedCheckoutBtn');
+        const cartItemsContainer = document.getElementById('cartItemsContainer');
+
+        if (openCartBtn) openCartBtn.addEventListener('click', openCartDrawer);
+        if (closeCartBtn) closeCartBtn.addEventListener('click', closeCartDrawer);
+
+        if (cartDrawerOverlay) {
+          cartDrawerOverlay.addEventListener('click', (e) => {
+            if (e.target === cartDrawerOverlay) closeCartDrawer();
+          });
+        }
+
+        if (cartBrowseCatalogBtn) {
+          cartBrowseCatalogBtn.addEventListener('click', () => {
+            closeCartDrawer();
+            setCategoryAndScroll('Barchasi', true);
+          });
+        }
+
+        if (clearCartBtn) clearCartBtn.addEventListener('click', clearCart);
+        if (proceedCheckoutBtn) proceedCheckoutBtn.addEventListener('click', () => openCheckoutModal(null));
+
+        if (cartItemsContainer) {
+          cartItemsContainer.addEventListener('click', (e) => {
+            const incBtn = e.target.closest('[data-cart-inc]');
+            if (incBtn) {
+              updateCartItemQty(Number(incBtn.getAttribute('data-cart-inc')), 1);
+              return;
+            }
+            const decBtn = e.target.closest('[data-cart-dec]');
+            if (decBtn) {
+              updateCartItemQty(Number(decBtn.getAttribute('data-cart-dec')), -1);
+              return;
+            }
+            const remBtn = e.target.closest('[data-cart-remove]');
+            if (remBtn) {
+              removeCartItem(Number(remBtn.getAttribute('data-cart-remove')));
+            }
+          });
+        }
+
+        // 10. Batafsil ko'rish modali tugmalari
+        const closeDetailModalBtn = document.getElementById('closeDetailModalBtn');
+        const productDetailModal = document.getElementById('productDetailModal');
+        const detailQtyMinus = document.getElementById('detailQtyMinus');
+        const detailQtyPlus = document.getElementById('detailQtyPlus');
+        const detailAddToCartBtn = document.getElementById('detailAddToCartBtn');
+        const detailBuyNowBtn = document.getElementById('detailBuyNowBtn');
+        const detailWishlistBtn = document.getElementById('detailWishlistBtn');
+        const detailColorSwatches = document.getElementById('detailColorSwatches');
+
+        if (closeDetailModalBtn) closeDetailModalBtn.addEventListener('click', closeProductDetailModal);
+        if (productDetailModal) {
+          productDetailModal.addEventListener('click', (e) => {
+            if (e.target === productDetailModal) closeProductDetailModal();
+          });
+        }
+
+        if (detailColorSwatches) {
+          detailColorSwatches.addEventListener('click', (e) => {
+            const swatch = e.target.closest('[data-color-swatch]');
+            if (!swatch) return;
+            const color = swatch.getAttribute('data-color-swatch');
+            state.activeDetailColor = color;
+            const colorNameEl = document.getElementById('detailSelectedColorName');
+            if (colorNameEl) colorNameEl.textContent = color;
+
+            detailColorSwatches.querySelectorAll('[data-color-swatch]').forEach((btn) => {
+              const selected = btn.getAttribute('data-color-swatch') === color;
+              btn.className = `flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+                selected
+                  ? 'border-gold-500 bg-gold-500/15 text-obsidian-950 dark:text-white'
+                  : 'border-gray-200 dark:border-obsidian-700 text-gray-600 dark:text-gray-300'
+              }`;
+            });
+          });
+        }
+
+        if (detailQtyMinus) {
+          detailQtyMinus.addEventListener('click', () => {
+            if (state.activeDetailQty > 1) {
+              state.activeDetailQty -= 1;
+              const el = document.getElementById('detailQtyValue');
+              if (el) el.textContent = String(state.activeDetailQty);
+            }
+          });
+        }
+
+        if (detailQtyPlus) {
+          detailQtyPlus.addEventListener('click', () => {
+            state.activeDetailQty += 1;
+            const el = document.getElementById('detailQtyValue');
+            if (el) el.textContent = String(state.activeDetailQty);
+          });
+        }
+
+        if (detailAddToCartBtn) {
+          detailAddToCartBtn.addEventListener('click', () => {
+            if (!state.activeDetailProduct) return;
+            addToCart(state.activeDetailProduct.id, state.activeDetailQty, state.activeDetailColor);
+          });
+        }
+
+        if (detailBuyNowBtn) {
+          detailBuyNowBtn.addEventListener('click', () => {
+            if (!state.activeDetailProduct) return;
+            const pId = state.activeDetailProduct.id;
+            const q = state.activeDetailQty;
+            const col = state.activeDetailColor;
+            closeProductDetailModal();
+            addToCart(pId, q, col);
+            openCheckoutModal(null);
+          });
+        }
+
+        if (detailWishlistBtn) {
+          detailWishlistBtn.addEventListener('click', () => {
+            if (!state.activeDetailProduct) return;
+            toggleWishlist(state.activeDetailProduct.id);
+          });
+        }
+
+        // 11. Buyurtma (Checkout) modali va formani tasdiqlash
+        const closeCheckoutModalBtn = document.getElementById('closeCheckoutModalBtn');
+        const checkoutModal = document.getElementById('checkoutModal');
+        const checkoutForm = document.getElementById('checkoutForm');
+        const closeOrderSuccessBtn = document.getElementById('closeOrderSuccessBtn');
+
+        if (closeCheckoutModalBtn) closeCheckoutModalBtn.addEventListener('click', closeCheckoutModal);
+        if (checkoutModal) {
+          checkoutModal.addEventListener('click', (e) => {
+            if (e.target === checkoutModal) closeCheckoutModal();
+          });
+        }
+
+        if (checkoutForm) {
+          checkoutForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const nameInput = document.getElementById('customerNameInput');
+            const phoneInput = document.getElementById('customerPhoneInput');
+            const addressInput = document.getElementById('customerAddressInput');
+
+            const nameErr = document.getElementById('customerNameError');
+            const phoneErr = document.getElementById('customerPhoneError');
+            const addressErr = document.getElementById('customerAddressError');
+
+            const nameVal = nameInput ? nameInput.value.trim() : '';
+            const phoneVal = phoneInput ? phoneInput.value.trim() : '';
+            const addressVal = addressInput ? addressInput.value.trim() : '';
+
+            let isValid = true;
+
+            if (nameVal.length < 2) {
+              if (nameErr) nameErr.classList.remove('hidden');
+              isValid = false;
+            } else if (nameErr) {
+              nameErr.classList.add('hidden');
+            }
+
+            const phoneDigits = phoneVal.replace(/\D/g, '');
+            if (phoneDigits.length < 7) {
+              if (phoneErr) phoneErr.classList.remove('hidden');
+              isValid = false;
+            } else if (phoneErr) {
+              phoneErr.classList.add('hidden');
+            }
+
+            if (addressVal.length < 5) {
+              if (addressErr) addressErr.classList.remove('hidden');
+              isValid = false;
+            } else if (addressErr) {
+              addressErr.classList.add('hidden');
+            }
+
+            if (!isValid) {
+              showToast('Iltimos, barcha majburiy maydonlarni to‘g‘ri to‘ldiring', 'error');
+              return;
+            }
+
+            const orderTotalFormatted = formatUZS(getCartSubtotal());
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const orderCode = `#LV-${randomNum}`;
+
+            document.getElementById('confirmedOrderId').textContent = orderCode;
+            document.getElementById('confirmedCustomerName').textContent = nameVal;
+            document.getElementById('confirmedCustomerPhone').textContent = phoneVal;
+            document.getElementById('confirmedCustomerAddress').textContent = addressVal;
+            document.getElementById('confirmedOrderTotal').textContent = orderTotalFormatted;
+
+            // Savatchani tozalash va tasdiqlash ekranini ko'rsatish
+            state.cart = [];
+            saveCart();
+
+            checkoutForm.classList.add('hidden');
+            document.getElementById('orderSuccessView').classList.remove('hidden');
+            checkoutForm.reset();
+            showToast(`Buyurtma ${orderCode} qabul qilindi`);
+          });
+        }
+
+        if (closeOrderSuccessBtn) {
+          closeOrderSuccessBtn.addEventListener('click', closeCheckoutModal);
+        }
+
+        // 12. FAQ Akkordeon
+        document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+          trigger.addEventListener('click', () => {
+            const item = trigger.closest('.faq-item');
+            if (!item) return;
+            const content = item.querySelector('.faq-content');
+            const icon = item.querySelector('.faq-icon');
+            if (!content) return;
+
+            const isOpen = !content.classList.contains('hidden');
+            if (isOpen) {
+              content.classList.add('hidden');
+              if (icon) icon.textContent = '+';
+            } else {
+              content.classList.remove('hidden');
+              if (icon) icon.textContent = '−';
+            }
+          });
+        });
+
+        // 13. Newsletter formasi
+        const newsletterForm = document.getElementById('newsletterForm');
+        if (newsletterForm) {
+          newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const emailInput = document.getElementById('newsletterEmail');
+            const emailVal = emailInput ? emailInput.value.trim() : '';
+            if (!emailVal) return;
+            showToast(`“${emailVal}” yangiliklarga muvaffaqiyatli obuna bo‘ldi`);
+            newsletterForm.reset();
+          });
+        }
+
+        // 14. Escape tugmasi bilan ochiq modallar va savatchani yopish
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeCartDrawer();
+            closeProductDetailModal();
+            closeCheckoutModal();
+            setMobileMenu(false);
+          }
+        });
+      }
+
+      /* =====================================================================
+         L. ILOVANI ISHGA TUSHIRISH (INITIALIZATION)
+         ===================================================================== */
+      function initApp() {
+        applyTheme(state.theme);
+
+        const yearEl = document.getElementById('currentYear');
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+
+        // Hero ko'zoynak rasmini o'rnatish
+        const heroImg = document.getElementById('heroEyewearImg');
+        if (heroImg) {
+          heroImg.src = REAL_EYEWEAR_PHOTOS.heroSignature;
+          heroImg.onerror = function () {
+            this.onerror = null;
+            this.src = buildPhotoFallbackDataUri('SOVEREIGN GOLD AVIATOR');
+          };
+        }
+
+        bindEvents();
+        renderCuratedSection();
+        renderCatalogGrid();
+        renderCartUI();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
